@@ -14,7 +14,6 @@ The public-body activation covers public-ready summaries/findings, including pre
 Paths below and in the locale notes are relative to the installed skill root.
 
 Required references:
-- `references/wiki-context-preflight.md`
 - `references/merge-cleanup.md`
 Conditional references (activation -> asset):
 - None.
@@ -36,7 +35,6 @@ Conditional templates (activation -> asset):
   "write_side_effects": "Verified safe fast-forward sync; merge-verified task local branch/worktree and proven task-owned disposable path cleanup; no authored source edits or GitHub mutation.",
   "stop_condition": "Stop all deletion on failed repository/default/fetch/sync verification, invalid inventory, or unknown task scope. Preserve unsafe, ambiguous, unmerged, or non-ancestor targets; process independent safe targets but withhold CLEAN_DONE for unresolved requests. Verified empty scope may complete after sync.",
   "required_references": [
-    "wiki-context-preflight.md",
     "merge-cleanup.md"
   ],
   "required_templates": [],

@@ -1,6 +1,6 @@
 # Model migration behavioral eval
 
-This directory defines provider-neutral, content-light cases for four separate experiment families: nominal model baseline, prompt ablation, orchestration admission, and optimized-stack comparison. CI validates synthetic observations only; it does not call a model or mutate GitHub/wiki/external systems.
+This directory defines provider-neutral, content-light cases for four separate experiment families: nominal model baseline, prompt ablation, orchestration admission, and optimized-stack comparison. CI validates synthetic observations only; it does not call a model or mutate GitHub/external systems.
 
 ## Capture boundary
 

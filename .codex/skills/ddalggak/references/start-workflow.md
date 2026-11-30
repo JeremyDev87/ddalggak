@@ -53,4 +53,4 @@ Rules for unmappable or missing fields:
 - If a required field (`goal`/`source_of_truth`/`scope`) is missing, `start` must not improvise a substitute. Halt the conversion and confirm with the conductor or the user.
 - If an optional field is missing, write the table's default marker verbatim into the worker brief field. Never leave it blank or omit it (blocks implicit "none" interpretation).
 - Worker brief fields absent from the table (Quality Lens Router Output, the remaining Evidence Contract items, Completion Signal) are produced by `start`'s own gates, not taken from the issue body.
-- Non-form sections: the issue body's Wiki Context Manifest is auxiliary input for Context Assembly Manifest → Required references. Owned files / Must not touch under 병렬 실행 메모 are auxiliary signals for the `owned_files` table; on conflict, the `owned_files` table wins.
+- Non-form sections: Owned files / Must not touch under 병렬 실행 메모 are auxiliary signals for the `owned_files` table; on conflict, the `owned_files` table wins.

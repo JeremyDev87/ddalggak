@@ -14,7 +14,6 @@ The public-body activation covers public-ready summaries/findings, including pre
 Paths below and in the locale notes are relative to the installed skill root.
 
 Required references:
-- `references/wiki-context-preflight.md`
 - `references/status.md`
 - `references/pr-check-evidence-bundle.md`
 Conditional references (activation -> asset):
@@ -37,7 +36,6 @@ Conditional templates (activation -> asset):
   "write_side_effects": "No source, GitHub, or local cleanup mutation; report live git/GitHub/session state only.",
   "stop_condition": "Stop after a live state snapshot and next-action recommendation.",
   "required_references": [
-    "wiki-context-preflight.md",
     "status.md",
     "pr-check-evidence-bundle.md"
   ],

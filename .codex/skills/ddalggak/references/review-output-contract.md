@@ -14,7 +14,7 @@ Conductor and renderer responsibilities remain separate: the candidate preserves
 
 A finding is `UNRENDERABLE` when any required meaning slot is absent, ambiguous, stale, or unsafe to express in those two sentences. `UNRENDERABLE` is a blocking publication gap and cannot be dropped, approved, or replaced by caller prose. A suggestion is optional and must be a single anchored, contiguous, complete replacement with focused `PROVEN:` validation evidence; otherwise it is rejected fail-closed.
 
-Public output excludes internal evidence inventories. Wiki Context Manifest, gate names, candidate ledger, hidden completion signals, source inventories, and private workflow labels stay in the internal review brief.
+Public output excludes internal evidence inventories. Internal context manifests, gate names, candidate ledger, hidden completion signals, source inventories, and private workflow labels stay in the internal review brief.
 
 ## Lifecycle vocabulary
 

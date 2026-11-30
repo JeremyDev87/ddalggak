@@ -49,8 +49,6 @@ ddalggak supports these subcommands across all three execution runtimes:
 - `forge`: convert done conditions into objective acceptance criteria.
 - `spark`: draft a copyable runtime goal sentence with validation guidance.
 - `check`: run a local diff check.
-- `getwiki`: retrieve related wiki pages as read-only context for plan/review work.
-- `setwiki`: save a source into the wiki through an approval-gated write workflow.
 
 Codex App loads the skill from `.codex/skills/ddalggak/`; Claude Code and Hermes Agent load the shared `ddalggak/` root. Neither physical root outranks the other, and Hermes does not introduce a third payload copy. The per-file parity and runtime-consumer contracts are declared in `core/projections.yaml` and enforced by `npm run verify:projections`.
 
@@ -107,7 +105,7 @@ GitHub Issue Forms (`.github/ISSUE_TEMPLATE/ddalggak-issue.yml`) provide a pre-a
 **What Issue Forms are NOT:**
 - Automatic execution approval: a submitted issue form does not authorize `dobby:pending` or any automated merge action.
 - Immutable source of truth: form body remains user-editable untrusted text after submission. The agent must still verify all claims before acting.
-- A replacement for Evidence Contract or wiki verification. Live evidence must still be collected post-implementation.
+- A replacement for Evidence Contract. Live evidence must still be collected post-implementation.
 
 **Caveats:**
 - `blank_issues_enabled: false` reduces contributor drift but does not prevent maintainers with write+ access from opening blank issues via GitHub UI.
@@ -191,7 +189,7 @@ node bin/ddalggak.js profile hermes --dry-run
 node bin/ddalggak.js profile hermes --print-claude-md-patch
 ```
 
-The proposed profile adds Korean honorific/truth-first defaults, GitHub issue body/labels/comments checks, the ddalggak issue → plan → start → ship → review cycle, `getwiki` before plan/review, approval-gated `setwiki`, and a never-merge / never-auto-merge policy.
+The proposed profile adds Korean honorific/truth-first defaults, GitHub issue body/labels/comments checks, the ddalggak issue → plan → start → ship → review cycle, and a never-merge / never-auto-merge policy.
 
 This Claude profile proposal is independent from the Hermes execution projection and its native Skills Hub installation described above.
 

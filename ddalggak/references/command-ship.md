@@ -14,7 +14,6 @@ The public-body activation covers public-ready summaries/findings, including pre
 Paths below and in the locale notes are relative to the installed skill root.
 
 Required references:
-- `references/wiki-context-preflight.md`
 - `references/ship.md`
 Conditional references (activation -> asset):
 - None.
@@ -36,7 +35,6 @@ Conditional templates (activation -> asset):
   "write_side_effects": "Commit, push, and draft PR for already-existing scoped changes; no new source edits.",
   "stop_condition": "Stop after PR creation/current-head publication evidence or on no-diff/scope/validation blocker.",
   "required_references": [
-    "wiki-context-preflight.md",
     "ship.md"
   ],
   "required_templates": [],

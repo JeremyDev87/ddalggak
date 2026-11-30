@@ -14,7 +14,6 @@ The public-body activation covers public-ready summaries/findings, including pre
 Paths below and in the locale notes are relative to the installed skill root.
 
 Required references:
-- `references/wiki-context-preflight.md`
 - `references/quality-lens-router.md`
 - `references/evidence-contract.md`
 - `references/ralplan-critic-consensus.md`
@@ -39,7 +38,6 @@ Conditional templates (activation -> asset):
   "write_side_effects": "Coordinator only.",
   "stop_condition": "Stop after evidence/blocker.",
   "required_references": [
-    "wiki-context-preflight.md",
     "quality-lens-router.md",
     "evidence-contract.md",
     "ralplan-critic-consensus.md",

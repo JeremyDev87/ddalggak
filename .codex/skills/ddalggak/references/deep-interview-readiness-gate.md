@@ -23,7 +23,7 @@ Required output block:
 ```md
 ## Deep-Interview Readiness
 - Readiness Verdict: READY | NEEDS_INTERVIEW | BLOCKED
-- Answered by Source: <issue/wiki/code/comment evidence>
+- Answered by Source: <issue/docs/code/comment evidence>
 - Needs Human Answer: <smallest questions, or none>
 - Assumptions Allowed: <bounded assumptions with evidence, or none>
 - Blocking Unknowns: <unknowns that stop mutation, or none>

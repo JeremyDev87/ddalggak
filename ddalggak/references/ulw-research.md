@@ -43,10 +43,9 @@ High-risk non-code claims require the claim graph gate: two independent source d
 
 For image generation, visual references, persona likeness, styling, scene/camera gates, provider history, or prompts:
 
-1. Run `wiki-context-preflight.md` before web/provider speculation or candidate prompts.
-2. Query exact persona/product/scene/provider terms plus aliases: appearance, face/body/hair/outfit, phone/camera/space, product maps, accepted/rejected image support, and provider history.
-3. Prefer Brain P0/P1/domain/SSOT/control canon; raw ledgers, contact sheets, artifacts, index/log, and imported notes are evidence-only unless promoted.
-4. Separate wiki canon from visual inference/prompt guesses; report authority conflicts and missing canon in the Wiki Context Manifest.
+1. Read the user-provided references and applicable repo/product source material before candidate prompts.
+2. Check exact persona/product/scene/provider terms and relevant appearance, camera, scene, accepted/rejected output, and provider evidence.
+3. Separate source-backed constraints from visual inference and prompt guesses; record conflicts and missing evidence in the observation manifest.
 
 ## Output addendum
 

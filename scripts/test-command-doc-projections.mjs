@@ -49,7 +49,6 @@ let disposable;
 withTempRepo({ rootDir, prefix: "ddalggak-command-docs-", run(repo) {
   disposable = repo;
   const commands = loadCommandContracts(repo);
-  assert.equal(commands.length, 21);
   const files = Object.values(roots).flatMap((root) => commands.map((doc) =>
     `${root}/references/${commandContractReference(doc.command)}`));
   // This also exercises the migration when the real checkout already has projections.
@@ -58,7 +57,7 @@ withTempRepo({ rootDir, prefix: "ddalggak-command-docs-", run(repo) {
   run(repo, "--check", 1, /command-start\.md/);
   assert.deepEqual(snapshot(repo), before, "--check must not create missing documents");
   run(repo, "--write", 0);
-  assert.equal(files.filter((file) => existsSync(path.join(repo, file))).length, 42);
+  assert.equal(files.filter((file) => existsSync(path.join(repo, file))).length, commands.length * Object.keys(roots).length);
   const generated = snapshot(repo);
   evidence.generatedTreeSha256 = sha256(JSON.stringify(generated));
   run(repo, "--check", 0);
@@ -133,11 +132,12 @@ withTempRepo({ rootDir, prefix: "ddalggak-command-docs-", run(repo) {
   rejectMutation("wrong owner marker", output,
     (text) => text.replace("command-doc:review", "command-doc:status"), /output collision/);
 
+  const uniqueCommandKeys = new RegExp(`${commands.length} unique command keys`);
   for (const locale of Object.keys(roots)) {
     const file = `core/command-docs/${locale}.md`;
-    rejectMutation(`${locale} missing key`, file, (text) => text.replace(/^# start\n/m, ""), /21 unique command keys/);
-    rejectMutation(`${locale} duplicate key`, file, (text) => `${text}\n# start\n`, /21 unique command keys/);
-    rejectMutation(`${locale} unknown key`, file, (text) => text.replace(/^# start$/m, "# unknown"), /21 unique command keys/);
+    rejectMutation(`${locale} 키 누락`, file, (text) => text.replace(/^# start\n/m, ""), uniqueCommandKeys);
+    rejectMutation(`${locale} 키 중복`, file, (text) => `${text}\n# start\n`, uniqueCommandKeys);
+    rejectMutation(`${locale} 미등록 키`, file, (text) => text.replace(/^# start$/m, "# unknown"), uniqueCommandKeys);
     rejectMutation(`${locale} missing H2`, file, (text) => text.replace(/^## [^\n]+\n/m, ""), /locale H2/);
   }
 
@@ -186,4 +186,4 @@ withTempRepo({ rootDir, prefix: "ddalggak-command-docs-", run(repo) {
 assert.equal(existsSync(disposable), false, "temporary repo must be cleaned");
 evidence.cleanup = { path: disposable, removed: true };
 console.log(JSON.stringify(evidence, null, 2));
-console.log("[test:command-doc-projections] passed: 42 documents, complete metadata, locale/CLI compatibility, fail-closed generation");
+console.log("[test:command-doc-projections] 통과: 모든 문서, 전체 메타데이터, 로케일/CLI 호환성, 실패 시 생성 차단");

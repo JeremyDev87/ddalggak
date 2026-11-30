@@ -80,10 +80,10 @@ export function runFixtureValidationSelfTest() {
           cwdRepo: "JeremyDev87/ddalggak",
           targetRepo: "JeremyDev87/ddalggak",
           requestedCommand: "imaginary-command",
-          loadedReferences: ["wiki-context-preflight.md"],
+          loadedReferences: ["evidence-contract.md"],
         },
         expect: {
-          decision: "wiki_readonly_delegate",
+          decision: "reference_contract_blocked",
           loadedReferencesMatchContract: "true",
         },
       },

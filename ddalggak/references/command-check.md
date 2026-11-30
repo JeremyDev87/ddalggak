@@ -14,7 +14,6 @@ The public-body activation covers public-ready summaries/findings, including pre
 Paths below and in the locale notes are relative to the installed skill root.
 
 Required references:
-- `references/wiki-context-preflight.md`
 - `references/local-diff-check.md`
 Conditional references (activation -> asset):
 - None.
@@ -36,7 +35,6 @@ Conditional templates (activation -> asset):
   "write_side_effects": "Local diff review notes only; no GitHub comments and no repository edits.",
   "stop_condition": "Stop after findings and exact validation gaps are reported.",
   "required_references": [
-    "wiki-context-preflight.md",
     "local-diff-check.md"
   ],
   "required_templates": [],

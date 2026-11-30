@@ -89,7 +89,6 @@ for (const invalid of ["", "../review", "review.md", "Review", "-review", "revie
 console.log("[PASS] command contract filenames are lowercase kebab-case basenames only");
 
 const commands = loadCommandContracts(process.cwd());
-assert.equal(commands.length, 21);
 for (const command of commands) {
   assert.equal(assets.commandContractReference(command.command), `command-${command.command}.md`);
   assert.deepEqual(assets.selectCommandAssets(command, []), {
@@ -112,7 +111,7 @@ for (const command of commands) {
     assert.deepEqual(assets.selectCommandAssets(command, [activation]), expected);
   }
 }
-console.log("[PASS] all 21 real contracts preserve base, individual activation, and union results");
+console.log("[PASS] 모든 실제 계약의 기본·개별 활성화·합집합 결과를 보존한다");
 
 const review = commands.find((command) => command.command === "review");
 const publicBodyReferences = ["review-output-contract.md", "review-comment-style.md"];

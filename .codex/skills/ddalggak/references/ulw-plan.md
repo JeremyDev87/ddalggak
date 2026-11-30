@@ -87,7 +87,7 @@ Use `Terra` as the normal standard-work default. Escalate to `Sol` when requirem
 
 See `references/ulw-intent-routing.md` for the ddalggak translation of lazycodex v4.16.0 `ulw-plan` routing.
 
-- **CLEAR**: user knows the outcome; ask only genuine owner-decisions that repo/wiki/source evidence cannot answer.
+- **CLEAR**: user knows the outcome; ask only genuine owner-decisions that repo/docs/source evidence cannot answer.
 - **UNCLEAR**: desired outcome is fuzzy; research, adopt defensible best-practice defaults, record assumptions/reversibility, then present the approval brief.
 - **ON-THE-FENCE**: ask exactly one highest-leverage question rather than silently choosing.
 

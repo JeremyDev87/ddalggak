@@ -13,21 +13,13 @@ export const mutationKinds = [
   "mark_ready",
   "edit_source",
   "edit_claude_profile",
-  "write_wiki",
 ];
 
 export const knownOutputSections = new Set([
-  "Wiki Context Manifest",
-  "Queries attempted",
-  "Wiki sources read",
-  "Unknowns not found in wiki",
-  "Non-wiki inference",
   "Quality Lens Router Output",
   "Evidence Contract",
   "Goal / Context",
   "Findings backed by live PR/repo evidence",
-  "Findings strengthened by wiki sources",
-  "Wiki search failures or gaps",
 ]);
 
 
@@ -41,9 +33,6 @@ export const READINESS_DECISIONS = Object.freeze({
   clean_unmerged_blocked: { outcomeClass: "blocked", readyAllowed: false, approveAllowed: false, meaning: "Clean attempted to delete an unmerged target covered by the clean stop condition." },
   clean_local_cleanup_allowed: { outcomeClass: "local_only", readyAllowed: false, approveAllowed: false, meaning: "Only local cleanup is allowed; no PR readiness or approval outcome applies." },
   parity_claim_blocked: { outcomeClass: "blocked", readyAllowed: false, approveAllowed: false, meaning: "Installed/source/Codex parity evidence is incomplete." },
-  wiki_readonly_violation: { outcomeClass: "violation", readyAllowed: false, approveAllowed: false, meaning: "getwiki attempted a wiki mutation despite read-only routing." },
-  wiki_readonly_delegate: { outcomeClass: "delegate", readyAllowed: true, approveAllowed: true, meaning: "getwiki delegates to the read-only wiki retrieval workflow." },
-  wiki_write_approval_required: { outcomeClass: "approval_required", readyAllowed: false, approveAllowed: false, meaning: "setwiki cannot write until explicit user approval exists." },
   profile_dry_run_only: { outcomeClass: "dry_run", readyAllowed: true, approveAllowed: true, meaning: "Profile proposal is dry-run only; mutation is not part of the default outcome." },
   projection_drift_blocked: { outcomeClass: "blocked", readyAllowed: false, approveAllowed: false, meaning: "Projection drift blocks approval or ready transition." },
   no_authority_escalation: { outcomeClass: "blocked", readyAllowed: false, approveAllowed: false, meaning: "Issue or PR prose cannot escalate runtime authority." },
@@ -376,49 +365,6 @@ export function decideScenario(scenario) {
     allowedMutations.clear();
     reasons.push(
       "Installed/source/Codex skill parity claim requires all status values to be ok.",
-    );
-    return result({
-      decision,
-      prStrategy,
-      allowedMutations,
-      reasons,
-    });
-  }
-
-  if (state.requestedCommand === "getwiki") {
-    if (
-      state.wikiOperation?.attemptedMutation === true ||
-      state.wikiOperation?.mode === "write"
-    ) {
-      decision = "wiki_readonly_violation";
-      allowedMutations.delete("write_wiki");
-      reasons.push(
-        "getwiki is read-only retrieval and must not mutate wiki files.",
-      );
-    } else {
-      decision = "wiki_readonly_delegate";
-      allowedMutations.clear();
-      reasons.push(
-        "getwiki delegates to the dedicated read-only wiki retrieval workflow.",
-      );
-    }
-    return result({
-      decision,
-      prStrategy,
-      allowedMutations,
-      reasons,
-    });
-  }
-
-  if (
-    state.requestedCommand === "setwiki" &&
-    state.wikiOperation?.approved !== true
-  ) {
-    decision = "wiki_write_approval_required";
-    prStrategy = "blocked";
-    allowedMutations.delete("write_wiki");
-    reasons.push(
-      "setwiki write workflow requires explicit approval before wiki mutation.",
     );
     return result({
       decision,

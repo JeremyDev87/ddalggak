@@ -4,14 +4,11 @@ command_order: "040"
 show_doc_heading: "Issue-Ready Plan"
 source_edit_allowed: false
 github_write_allowed: false
-purpose: "Issue-ready implementation plan from issue/wiki/code evidence."
+purpose: "Issue-ready implementation plan from issue/code evidence."
 mode: "plan-only"
 write_side_effects: "No source edits; no GitHub writes unless the user separately requests issue creation."
 stop_condition: "Stop after an issue-ready plan with evidence/unknowns and PR topology."
 required_references:
-  - wiki-context-preflight.md
-  - 2026-06-04-brain-v0-wiki-authority-in-ddalggak.md
-  - wiki-bridge.md
   - quality-lens-router.md
   - evidence-contract.md
   - issue-ready-plan.md

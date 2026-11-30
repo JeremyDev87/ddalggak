@@ -19,8 +19,8 @@ export const SIMPLE_YAML_SUPPORTED_FORMS = Object.freeze([
   {
     id: "two-space-list",
     description: "top-level list items use exactly two spaces and scalar values",
-    sample: "required_references:\n  - wiki-context-preflight.md\n  - evidence-contract.md\n",
-    expected: { required_references: ["wiki-context-preflight.md", "evidence-contract.md"] },
+    sample: "required_references:\n  - quality-lens-router.md\n  - evidence-contract.md\n",
+    expected: { required_references: ["quality-lens-router.md", "evidence-contract.md"] },
   },
   {
     id: "two-space-nested-mapping",

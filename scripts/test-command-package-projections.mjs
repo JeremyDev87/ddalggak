@@ -15,7 +15,7 @@ const commands = loadCommandContracts(rootDir);
 const roots = ["ddalggak", ".codex/skills/ddalggak"];
 const packageFiles = packageRenderer.requiredPackageFiles(commands);
 const docs = roots.flatMap((root) => commands.map((doc) => `${root}/references/${commandContractReference(doc.command)}`));
-assert.equal(docs.length, 42);
+assert.equal(docs.length, commands.length * roots.length);
 for (const file of docs) assert(packageFiles.includes(file), `package omits command document: ${file}`);
 for (const file of ["core/command-docs/claude.md", "core/command-docs/codex.md", "core/conditional-assets.mjs", "scripts/project-runtime-assets/render-command-docs.mjs", "scripts/test-command-package-projections.mjs"]) {
   assert(packageFiles.includes(file), `package omits source/test dependency: ${file}`);
@@ -128,4 +128,4 @@ withTempRepo({ rootDir, prefix: "ddalggak-command-package-", run(repo) {
 assert.equal(existsSync(disposable), false);
 evidence.cleanup = { path: disposable, removed: true };
 console.log(JSON.stringify(evidence, null, 2));
-console.log("[test:command-package-projections] passed: 42 documents, full metadata parity, direct inventory and skill-only closure");
+console.log("[test:command-package-projections] 통과: 모든 문서, 전체 메타데이터 일치, 직접 목록과 스킬 단독 패키지 완결성");

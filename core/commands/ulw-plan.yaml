@@ -10,7 +10,6 @@ stop_condition: "Stop after criteria/blockers."
 runtime_entrypoint: "core/ulw-plan/runtime.mjs"
 runtime_subcommands: "scaffold,approve,review-init,review-receipt,finalize,status"
 required_references:
-  - wiki-context-preflight.md
   - quality-lens-router.md
   - evidence-contract.md
   - ralplan-critic-consensus.md

@@ -12,7 +12,6 @@ export const modePermissionProfiles = {
   "github-write": { sourceEditAllowed: false, githubWriteAllowed: true },
   "local-destructive": { sourceEditAllowed: false, githubWriteAllowed: false },
   "repo-external-write": { sourceEditAllowed: false, githubWriteAllowed: false },
-  "approval-gated-write": { sourceEditAllowed: false, githubWriteAllowed: false },
 };
 
 function executionContractFromCommand(doc) {

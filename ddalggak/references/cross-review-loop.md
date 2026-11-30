@@ -45,7 +45,7 @@ For PR targets, resolve live lifecycle before evaluating candidates. Re-check at
 
 If lifecycle lookup fails or is ambiguous, return `BLOCKED` and perform no mutation or publication. Never infer OPEN from a stale brief, worker report, or earlier readback.
 
-For an OPEN PR, re-read current head, base, files, checks, linked requirements, issue/body comments, prior review decisions, and Wiki Context Preflight. `checksStatus: PASS | FAIL | PENDING | NOT_APPLICABLE`; `NOT_APPLICABLE` requires a non-empty `checksJustification`. FAIL or PENDING makes the aggregate BLOCKED and completion-ineligible.
+For an OPEN PR, re-read current head, base, files, checks, linked requirements, issue/body comments, and prior review decisions. `checksStatus: PASS | FAIL | PENDING | NOT_APPLICABLE`; `NOT_APPLICABLE` requires a non-empty `checksJustification`. FAIL or PENDING makes the aggregate BLOCKED and completion-ineligible.
 
 ## Accepted finding authority
 
@@ -177,7 +177,7 @@ Apply `review-output-contract.md` two-sentence meaning slots, fail-closed valida
 
 ## Deterministic public renderer
 
-Before public-body construction load `review-output-contract.md` and `review-comment-style.md`: exactly two sentences from the canonical aggregate-member candidate. Never invoke the inspect-only compatibility summary renderer. Internal manifests never enter the public review body. Public output excludes internal evidence inventories, Wiki paths, gate labels, candidate IDs, raw ledger fields, arbitrary sections and caller suggestions.
+Before public-body construction load `review-output-contract.md` and `review-comment-style.md`: exactly two sentences from the canonical aggregate-member candidate. Never invoke the inspect-only compatibility summary renderer. Internal manifests never enter the public review body. Public output excludes internal evidence inventories, private paths, gate labels, candidate IDs, raw ledger fields, arbitrary sections and caller suggestions.
 
 Apply the shared raw/NFKC privacy validator and deny rules in `review-output-contract.md` to both renderer APIs. Filtered Low/nit notes remain internal.
 
@@ -200,7 +200,3 @@ npm run verify
 ```
 
 These gates exercise schema/candidate/aggregate/publication/renderer layers, fixtures and semantic mutations. Unicode credential/session or private-locator changes also require `npm run test:review-contract:exhaustive`. Mutation probes must break the production chokepoint and prove the oracle fails; string-match counts are not evidence.
-
-## Wiki Review Context Preflight
-
-Run Wiki Context Preflight before judgment. Wiki can strengthen rationale but cannot be the only proof of a blocking finding. Record the Wiki Context Manifest internally; public rendering follows the deterministic allowlist and privacy validator.

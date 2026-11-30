@@ -5,8 +5,8 @@ import { allowedArtifactByCommand } from "./render-skill-blocks.mjs";
 function commandFragments(text, commands, source, locale) {
   const keys = [...text.matchAll(/^# (.*)$/gm)].map((match) => match[1]);
   const expected = new Set(commands.map((doc) => doc.command));
-  if (keys.length !== 21 || new Set(keys).size !== 21 || keys.some((key) => !expected.has(key))) {
-    throw new Error(`${source}: expected exactly 21 unique command keys matching core/commands`);
+  if (keys.length !== expected.size || new Set(keys).size !== expected.size || keys.some((key) => !expected.has(key))) {
+    throw new Error(`${source}: expected exactly ${expected.size} unique command keys matching core/commands`);
   }
   return new Map(commands.map((doc) => {
     // Exclude the source file's final LF, just as extraction excludes the next H1's separator.
@@ -59,8 +59,10 @@ function readingGuidance(doc) {
 }
 
 export function commandDocProjections({ commands, readText }) {
-  if (commands.length !== 21 || new Set(commands.map((doc) => doc.command)).size !== 21) {
-    throw new Error("command documents require exactly 21 unique command contracts");
+  const expected = Object.keys(allowedArtifactByCommand);
+  const present = new Set(commands.map((doc) => doc.command));
+  if (commands.length !== expected.length || expected.some((name) => !present.has(name))) {
+    throw new Error(`command documents require exactly ${expected.length} unique command contracts matching allowed_artifact`);
   }
   return Object.entries({ claude: "ddalggak", codex: ".codex/skills/ddalggak" }).flatMap(([locale, root]) => {
     const source = `core/command-docs/${locale}.md`;

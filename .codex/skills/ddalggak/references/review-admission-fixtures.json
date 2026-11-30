@@ -55,7 +55,7 @@
   "prohibitedContractMarkers": [
     "Start with `change request` only if the workflow still expects that verdict string",
     "After verified GitHub review, Slack/Discord final is exactly",
-    "<summary>Gate / Wiki / Scope 상세</summary>",
+    "<summary>Gate / Scope 상세</summary>",
     "Final verdict field may contain only",
     "If formal approval is inappropriate, use a top-level comment"
     ,"ddalggak-review-contract:v1"

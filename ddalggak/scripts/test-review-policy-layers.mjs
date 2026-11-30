@@ -226,7 +226,10 @@ assert.throws(
 );
 assert.throws(() => renderPublicReview({ publicationDecision: approvedPublication, headSha: "3333333333333333333333333333333333333333", evidenceGapCount: 0, reason: "ok", nextAction: "none" }), /unknown public review input field/);
 assert.equal(body.includes("candidate_id"), false);
-assert.equal(body.includes("Wiki Context Manifest"), false);
+assert.throws(() => validatePublicReview(`${body}\nInternal context manifest`), /prohibited public token: Context Manifest/, "내부 맥락 목록 노출을 거부한다");
+for (const label of ["Gate / Scope", "Gate / Private / Scope"]) {
+  assert.throws(() => validatePublicReview(`${body}\n${label}`), /prohibited public pattern: internal gate and scope label/, "내부 검사·범위 문구 노출을 거부한다");
+}
 assert.throws(() => validatePublicReview(`${body}\nCandidate ledger`), /prohibited public token/);
 assert.throws(
   () => renderPublicReview({ publicationDecision: approvedPublication, evidenceGapCount: 0, reason: "/Users/example/private", nextAction: "none" }),
@@ -301,7 +304,7 @@ for (const leakedValue of [
     `public review leak was accepted: ${JSON.stringify(leakedValue)}`,
   );
 }
-assert.throws(() => validatePublicReview(`${body}\nqmd://wiki/private`), /prohibited public pattern/);
+assert.throws(() => validatePublicReview(`${body}\nprivate://evidence/source`), /prohibited public pattern: repository or private URI/, "비공개 URI 노출을 거부한다");
 assert.throws(() => validatePublicReview(`${body}\nAuthorization: Bearer [REDACTED]`), /prohibited public pattern/);
 assert.throws(
   () => validatePublicReview(body.replace("\n<!-- ddalggak-review-contract", "\nextra detail\n<!-- ddalggak-review-contract")),

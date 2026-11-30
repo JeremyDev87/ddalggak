@@ -14,13 +14,13 @@ Execution contract index: target repo/base freshness, issue body+comments, base 
 
 Command contract: `github-write`, `source_edit_allowed: false`; local review results and authorized verified inline comments on the requested PR only. Compatibility change: automatic accepted-fix loops and top-level verdict/summary publication are removed; `review-fix` and summary renderer APIs remain inspect-only compatibility.
 
-Full procedure: `references/cross-review-loop.md`; public renderer: `references/review-output-contract.md` + `references/review-comment-style.md`; wiki authority: `references/2026-06-04-brain-v0-wiki-authority-in-ddalggak.md`; mandatory independent review brief: `templates/review-brief.md`.
+Full procedure: `references/cross-review-loop.md`; public renderer: `references/review-output-contract.md` + `references/review-comment-style.md`; mandatory independent review brief: `templates/review-brief.md`.
 
 Execution contract index:
 - Resolve explicit PR/file/document/context scope and exact source/version/section; never fabricate Git/PR metadata for non-PR review.
 - Codex/Claude Code PRs require two independent first results, both substantive reciprocal responses, and leader source/counterevidence recheck. Non-PR and other runtimes retain the single independent-review path. Missing required results blocks completion.
 - PR only: live lifecycle/head/diff/files/checks/requirements and v3 admission/aggregate/provenance remain required. Merged emits `REVIEW_STOPPED_PR_MERGED`; uncertain lifecycle is `BLOCKED`.
-- Run Wiki Context Preflight and Router/Evidence; optional gates remain activation-bound. Findings separate live evidence, wiki rationale, inference, and retrieval gaps.
+- Run Router/Evidence; optional gates remain activation-bound. Findings separate live evidence, inference, and evidence gaps.
 - Publish only two-sentence inline findings with exact anchor and body/location/URL readback; zero findings/read-only/non-PR means no writes. Keep summary/verdict in chat. No source fix, commit/push, formal approval, top-level verdict, thread reply/resolve, or CI rerun.
 
 # status
@@ -33,7 +33,7 @@ Read `.ddalggak/session-state.json` if present, then inspect live git/GitHub sta
 
 ## `plan` - Issue-Ready Plan
 
-Full procedure: `references/issue-ready-plan.md`; wiki preflight: `references/wiki-context-preflight.md`; wiki bridge: `references/wiki-bridge.md`; Brain v0 authority: `references/2026-06-04-brain-v0-wiki-authority-in-ddalggak.md`.
+Full procedure: `references/issue-ready-plan.md`.
 
 Execution contract index: source of truth, non-goals, context anchors, assumptions/unknowns, work inventory, ownership, forbidden/inspect-only files, base Router/Evidence, activation-bound optional gates, one issue PR by default, conflict fallback only with proof, Parallelization Decision, Must not touch, evidence/validation, and commit message.
 
@@ -61,7 +61,7 @@ Ship only existing changes. Confirm scope, re-read issue context, fetch, validat
 
 ## `retro` - Retrospective
 
-After merge, summarize the cycle and extract reusable lessons without storing transient PR numbers or commit SHAs as memory. Use `references/wiki-bridge.md` for setwiki admission: default review-only, explicit approval before wiki write. Use references/retrospective-workflow.md for low-frequency details.
+After merge, summarize the cycle and extract reusable lessons without storing transient PR numbers or commit SHAs as memory. Use references/retrospective-workflow.md for low-frequency details.
 
 # prompt
 
@@ -96,18 +96,6 @@ Full procedure: `references/spark-goal.md`; copyable runtime goal sentence, vali
 ## `check` - Local Diff Check
 
 Run a read-only local diff review. Capture base freshness, status, diff stat, ignored/local-only/generated paths, and findings. Use references/local-diff-check.md for details.
-
-# getwiki
-
-## GetWiki Bridge
-
-Full procedure: `references/wiki-bridge.md`. Delegate to dedicated `/getwiki` for read-only retrieval. Preserve source paths or retrieval gaps; do not mutate wiki files.
-
-# setwiki
-
-## SetWiki Bridge
-
-Full procedure: `references/wiki-bridge.md`. Delegate to dedicated `/setwiki` for approval-gated write workflow. Require explicit approval before wiki mutation; do not inline iCloud/QMD mechanics.
 
 # ulw-loop
 

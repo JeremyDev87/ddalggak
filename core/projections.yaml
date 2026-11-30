@@ -59,10 +59,6 @@ parity_ledger:
     class: may-localize
   - path: references/command-check.md
     class: may-localize
-  - path: references/command-getwiki.md
-    class: may-localize
-  - path: references/command-setwiki.md
-    class: may-localize
   - path: references/command-ulw-loop.md
     class: may-localize
   - path: references/command-ulw-plan.md
@@ -75,8 +71,6 @@ parity_ledger:
     class: may-localize
   - path: references/command-gjc-team.md
     class: may-localize
-  - path: references/2026-06-04-brain-v0-wiki-authority-in-ddalggak.md
-    class: must-match
   - path: references/agent-runtime-contract.md
     class: must-match
   - path: references/ci-failure-triage-loop.md
@@ -109,8 +103,6 @@ parity_ledger:
     class: must-match
   - path: references/issue-ready-plan.md
     class: may-localize
-  - path: references/knowledge-freshness-contract.md
-    class: must-match
   - path: references/local-diff-check.md
     class: may-localize
   - path: references/merge-cleanup.md
@@ -177,12 +169,6 @@ parity_ledger:
     class: may-localize
   - path: references/wake-resume.md
     class: may-localize
-  - path: references/wiki-bridge.md
-    class: must-match
-  - path: references/wiki-context-preflight.md
-    class: must-match
-  - path: references/wiki-growth-triage.md
-    class: must-match
   - path: scripts/review-contract-policy.mjs
     class: must-match
   - path: scripts/test-review-policy-layers.mjs

@@ -134,7 +134,6 @@ export const requiredCoreInvariantReferenceAnchors = [
   "harness-engineering/*",
   "principles/*",
   "frontend/*",
-  "llm-wiki/*",
   "PR numbers",
   "commit SHAs",
   "single-session completion logs",
@@ -167,27 +166,6 @@ export const requiredPromptSafetyReferenceAnchors = [
   "BLOCKED_UNSAFE",
   "DISCOVERY_ONLY",
   "PROMPT_DONE",
-];
-
-export const requiredWikiBridgeReferenceAnchors = [
-  "Wiki Bridge Contract",
-  "admission and approval boundary",
-  "getwiki bridge",
-  "read-only retrieval",
-  "Wiki Context Manifest",
-  "setwiki bridge",
-  "approval-gated write",
-  "explicit user approval",
-  "pjw-icloud-llm-wiki",
-  "Forbidden surfaces",
-  "Do not modify source skill files for the `getwiki` wrapper",
-  "Do not modify source skill files for the `setwiki` wrapper",
-  "Do not mutate the user's iCloud wiki tree",
-  "Do not mutate wiki `raw/` sources",
-  "Do not inline iCloud/QMD/setwiki implementation details into `SKILL.md`",
-  "Do not change CLI routing (`bin/**`) merely to add wiki bridge behavior",
-  "wiki-growth-triage.md",
-  "The smallest durable surface wins",
 ];
 
 export const requiredReadmeQualityAnchors = [

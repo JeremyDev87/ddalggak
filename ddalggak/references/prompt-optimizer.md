@@ -31,7 +31,7 @@ Do not use when: the request is to change skill behavior or canonical skill/refe
 | 항목            | 확인할 질문                                                                                    |
 | --------------- | ---------------------------------------------------------------------------------------------- |
 | Goal clarity    | 단일 목표가 명확한가? 여러 목표가 섞였으면 분리했는가?                                         |
-| Source of truth | issue/comment/wiki/file/사용자 발화 중 무엇이 기준인지 명시됐는가?                             |
+| Source of truth | issue/comment/file/사용자 발화 중 무엇이 기준인지 명시됐는가?                             |
 | Scope boundary  | allowed / forbidden / inspect-only / must-not-touch가 구분됐는가?                              |
 | Validation path | 완료를 증명할 명령, 리뷰, 수동 확인, evidence artifact가 있는가?                               |
 | Question need   | 누락 정보를 추측하지 않고 질문하거나 discovery-only로 낮췄는가?                                |

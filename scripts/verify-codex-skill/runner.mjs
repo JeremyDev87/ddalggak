@@ -42,7 +42,6 @@ import {
   requiredAgentRuntimeContractAnchors,
   requiredCoreInvariantReferenceAnchors,
   requiredPromptSafetyReferenceAnchors,
-  requiredWikiBridgeReferenceAnchors,
   requiredReadmeQualityAnchors,
 } from "../../core/verification/skill-contract-manifest.mjs";
 import { commandContractReference } from "../../core/conditional-assets.mjs";
@@ -94,10 +93,6 @@ export function runVerifyCodexSkill() {
   const promptOptimizerReferencePaths = [
     path.join(skillDir, "references", "prompt-optimizer.md"),
     path.join(rootDir, "ddalggak", "references", "prompt-optimizer.md"),
-  ];
-  const wikiBridgeReferencePaths = [
-    path.join(skillDir, "references", "wiki-bridge.md"),
-    path.join(rootDir, "ddalggak", "references", "wiki-bridge.md"),
   ];
   const referenceAnchorContracts = [
     {
@@ -172,13 +167,6 @@ export function runVerifyCodexSkill() {
       anchors: requiredPromptSafetyReferenceAnchors,
       missingAnchorsLabel: ({ label }) => `Prompt Safety / Brief Compiler anchors missing from ${label}`,
     },
-    {
-      verificationMode: "source-root",
-      contractLabel: "Wiki Bridge",
-      referencePaths: wikiBridgeReferencePaths,
-      anchors: requiredWikiBridgeReferenceAnchors,
-      missingAnchorsLabel: () => "Wiki Bridge anchors missing",
-    },
   ];
   const packagePath = path.join(rootDir, "package.json");
   const readmePath = path.join(rootDir, "README.md");
@@ -198,7 +186,7 @@ export function runVerifyCodexSkill() {
       filePath: claudeSkillPath,
       maxLines: 700,
       maxChars: 45_000,
-      principleHeadings: ["핵심 원칙", "myWiki-derived 운영 Guardrails"],
+      principleHeadings: ["핵심 원칙"],
       maxPrincipleBullets: 30,
       maxInlineSubcommandAnchors: 61,
     },

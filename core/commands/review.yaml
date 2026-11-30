@@ -9,8 +9,6 @@ mode: "github-write"
 write_side_effects: "Only verified inline findings on the requested PR when authorized; local review results otherwise. No source edits, commit/push, formal approval, top-level verdict, thread reply/resolve, or CI rerun."
 stop_condition: "For PR targets, before writes re-check lifecycle. state=MERGED/mergedAt emits REVIEW_STOPPED_PR_MERGED and stops; uncertainty is BLOCKED."
 required_references:
-  - wiki-context-preflight.md
-  - 2026-06-04-brain-v0-wiki-authority-in-ddalggak.md
   - quality-lens-router.md
   - evidence-contract.md
   - cross-review-loop.md
