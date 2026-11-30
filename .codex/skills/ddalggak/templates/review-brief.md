@@ -6,13 +6,15 @@
 - Original request / purpose / non-goals:
 - Exact source / version or snapshot / section / scope:
 - Applicable quality criteria: assess every row of `references/quality-lens-router.md#common-quality-criteria`, with evidence or a concrete `N_A` reason.
-- PR-specific assessment: identify speculative or overthought complexity. Start with the simplest existing/direct option meeting requirements and repository patterns. Compare viable alternatives on concrete correctness, risk, and maintenance tradeoffs, even when simplicity is not their benefit. Do not invent alternatives.
-- Fresh reviewer session/context identity (distinct from author):
-- Actual independent result / evidence:
-- Parent source recheck / counterevidence after result:
+- PR assessment: identify speculative complexity; start with the simplest existing/direct option meeting requirements/patterns. Compare real alternatives on correctness, risk and maintenance, even without simplicity benefits.
+- Reviewer role / fresh session/execution ID (distinct from author):
+- Actual first independent result / source evidence / PR-base-head binding (PR only):
+- Peer claim or highest-risk no-findings assumption / cross-response ID / source or verification evidence / upheld-refuted-unconfirmed:
+- Leader source recheck / counterevidence / disagreement disposition / duplicate cause-impact consolidation:
 - Authority: read-only source; only authorized verified inline findings on the requested PR may publish.
 - Forbidden side effects: source edits, commit/push, formal approval, top-level verdict, thread reply/resolve, CI rerun.
 - Give original sources and criteria, not parent conclusions/canned findings. Missing independent result blocks completion.
+- Apply `references/cross-review-loop.md#pr-team-execution`: record both roles/results/replies and revision bindings when required; ACK, partial or missing results block completion. Other targets retain the single-review path.
 
 ## PR / Issue (PR targets only; never fabricate for non-PR review)
 - PR number:
@@ -68,7 +70,7 @@
 - High/Critical zero-finding challenger: used / not-triggered / blocked
 
 ## Quality sensor findings (internal)
-Record each finding's severity, claim, source/version/section or changed-line/file anchor, reproducible failure, impact, minimal fix, confidence, and checked counterevidence. These sensor inputs grant no publication eligibility or write authority. Before PR aggregation, the conductor maps reproduced findings into the exact 21-field Admission schema v3 in `references/cross-review-loop.md`.
+Record severity, claim, source/version/section or changed-line/file anchor, reproducible failure, impact, minimal fix, confidence and checked counterevidence. Sensor inputs grant no publication rights. Before PR aggregation, the conductor maps reproduced findings to Admission schema v3 in `references/cross-review-loop.md`.
 
 ## Candidate defaults (PR targets only, non-publication)
 ```yaml
