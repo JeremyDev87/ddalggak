@@ -40,4 +40,4 @@ issue body(`templates/issue-body.md`, GitHub issue form id 기준)를 worker bri
 - required 필드(`goal`/`source_of_truth`/`scope`) 누락 시 start가 임의로 보완하지 않는다. 변환을 중단하고 conductor 또는 사용자에게 확인한다.
 - optional 필드 누락 시 표의 기본값 문구를 worker brief 해당 필드에 그대로 표기한다. 빈칸·생략으로 두지 않는다(암묵적 "없음" 해석 차단).
 - 표에 없는 worker brief 필드(Quality Lens Router Output, Evidence Contract의 나머지 항목, Completion Signal)는 issue body 입력이 아니라 start 자체 게이트 산출물이다.
-- 비-form 섹션: issue body의 Wiki Context Manifest는 Context Assembly Manifest → Required references의 보조 입력이다. 병렬 실행 메모의 Owned files/Must not touch는 `owned_files` 표의 보조 신호이며, 충돌 시 `owned_files` 표가 우선한다.
+- 비-form 섹션: 병렬 실행 메모의 Owned files/Must not touch는 `owned_files` 표의 보조 신호이며, 충돌 시 `owned_files` 표가 우선한다.

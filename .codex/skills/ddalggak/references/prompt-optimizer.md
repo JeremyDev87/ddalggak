@@ -28,7 +28,7 @@ Evaluate the draft before compiling it:
 | Field           | Check                                                                                                 |
 | --------------- | ----------------------------------------------------------------------------------------------------- |
 | Goal clarity    | Is there one clear goal, or should multiple goals be split?                                           |
-| Source of truth | Which issue, comment, wiki page, file, or user statement is authoritative?                            |
+| Source of truth | Which issue, comment, document, file, or user statement is authoritative?                            |
 | Scope boundary  | Are allowed, forbidden, inspect-only, and must-not-touch surfaces explicit?                           |
 | Validation path | Is there a command, review, manual check, or evidence artifact for completion?                        |
 | Question need   | Is missing information handled by questions instead of guesses?                                       |

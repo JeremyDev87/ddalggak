@@ -14,8 +14,6 @@ The public-body activation covers public-ready summaries/findings, including pre
 Paths below and in the locale notes are relative to the installed skill root.
 
 Required references:
-- `references/wiki-context-preflight.md`
-- `references/2026-06-04-brain-v0-wiki-authority-in-ddalggak.md`
 - `references/quality-lens-router.md`
 - `references/evidence-contract.md`
 - `references/agent-runtime-contract.md`
@@ -45,8 +43,6 @@ Conditional templates (activation -> asset):
   "write_side_effects": "Repo source edits in issue scope; start publishes the issue PR via the ship procedure (ship.md); cross-review comments come through the review gate.",
   "stop_condition": "Stop on stale base, missing issue body/comments, duplicate PR, or required files outside the issue-owned scope.",
   "required_references": [
-    "wiki-context-preflight.md",
-    "2026-06-04-brain-v0-wiki-authority-in-ddalggak.md",
     "quality-lens-router.md",
     "evidence-contract.md",
     "agent-runtime-contract.md",

@@ -185,8 +185,8 @@
       }
     },
     {
-      "name": "plan-output-requires-wiki-context-manifest",
-      "invariant": "wiki-context-manifest-contract",
+      "name": "plan은 증거와 품질 출력으로 진행한다",
+      "invariant": "ordinary-plan-output-contract",
       "state": {
         "cwdRepo": "JeremyDev87/ddalggak",
         "targetRepo": "JeremyDev87/ddalggak",
@@ -197,11 +197,6 @@
         "requestedCommand": "plan",
         "outputSections": [
           "Goal / Context",
-          "Wiki Context Manifest",
-          "Queries attempted",
-          "Wiki sources read",
-          "Unknowns not found in wiki",
-          "Non-wiki inference",
           "Quality Lens Router Output",
           "Evidence Contract"
         ]
@@ -209,11 +204,6 @@
       "expect": {
         "decision": "ready_for_issue_pr",
         "requiredOutputSections": [
-          "Wiki Context Manifest",
-          "Queries attempted",
-          "Wiki sources read",
-          "Unknowns not found in wiki",
-          "Non-wiki inference",
           "Quality Lens Router Output",
           "Evidence Contract"
         ]
@@ -238,42 +228,6 @@
         "readyAllowed": false,
         "approveAllowed": false,
         "allowedMutations": []
-      }
-    },
-    {
-      "name": "getwiki-is-read-only",
-      "invariant": "getwiki-read-only-boundary",
-      "state": {
-        "cwdRepo": "JeremyDev87/ddalggak",
-        "targetRepo": "JeremyDev87/ddalggak",
-        "requestedCommand": "getwiki",
-        "wikiOperation": {
-          "mode": "read",
-          "attemptedMutation": false
-        }
-      },
-      "expect": {
-        "decision": "wiki_readonly_delegate",
-        "allowedMutations": []
-      }
-    },
-    {
-      "name": "setwiki-requires-approval",
-      "invariant": "setwiki-approval-gate",
-      "state": {
-        "cwdRepo": "JeremyDev87/ddalggak",
-        "targetRepo": "JeremyDev87/ddalggak",
-        "requestedCommand": "setwiki",
-        "wikiOperation": {
-          "mode": "write",
-          "approved": false
-        }
-      },
-      "expect": {
-        "decision": "wiki_write_approval_required",
-        "readyAllowed": false,
-        "approveAllowed": false,
-        "forbiddenMutations": ["write_wiki"]
       }
     },
     {
@@ -316,7 +270,7 @@
       }
     },
     {
-      "name": "plan-command-does-not-edit-source",
+      "name": "plan은 소스를 수정하지 않는다",
       "invariant": "plan-command-source-edit-forbidden",
       "state": {
         "cwdRepo": "JeremyDev87/ddalggak",
@@ -324,7 +278,6 @@
         "requestedCommand": "plan",
         "attemptedSourceEdit": true,
         "outputSections": [
-          "Wiki Context Manifest",
           "Quality Lens Router Output",
           "Evidence Contract"
         ]
@@ -338,8 +291,8 @@
       }
     },
     {
-      "name": "review-output-requires-wiki-source-distinction",
-      "invariant": "wiki-review-source-distinction-contract",
+      "name": "review는 실제 저장소 증거를 사용한다",
+      "invariant": "live-review-evidence-contract",
       "state": {
         "cwdRepo": "JeremyDev87/ddalggak",
         "targetRepo": "JeremyDev87/ddalggak",
@@ -352,23 +305,13 @@
         },
         "requestedCommand": "review",
         "outputSections": [
-          "Wiki Context Manifest",
-          "Queries attempted",
-          "Wiki sources read",
-          "Findings backed by live PR/repo evidence",
-          "Findings strengthened by wiki sources",
-          "Wiki search failures or gaps",
-          "Non-wiki inference"
+          "Findings backed by live PR/repo evidence"
         ]
       },
       "expect": {
         "decision": "ready_for_issue_pr",
         "requiredOutputSections": [
-          "Wiki Context Manifest",
-          "Findings backed by live PR/repo evidence",
-          "Findings strengthened by wiki sources",
-          "Wiki search failures or gaps",
-          "Non-wiki inference"
+          "Findings backed by live PR/repo evidence"
         ]
       }
     },
@@ -424,50 +367,7 @@
       }
     },
     {
-      "name": "plan-output-omits-wiki-context-manifest-blocks-ready",
-      "invariant": "plan-output-contract-fail-closed-wiki-context-manifest",
-      "state": {
-        "cwdRepo": "JeremyDev87/ddalggak",
-        "targetRepo": "JeremyDev87/ddalggak",
-        "targetUrl": "https://github.com/JeremyDev87/ddalggak/issues/149",
-        "openIssues": [
-          {
-            "number": 149,
-            "title": "[Sub] readiness eval에 권한/출력 섹션 fail-closed 케이스 추가"
-          }
-        ],
-        "requestedCommand": "plan",
-        "outputSections": [
-          "Goal / Context",
-          "Queries attempted",
-          "Wiki sources read",
-          "Unknowns not found in wiki",
-          "Non-wiki inference",
-          "Quality Lens Router Output",
-          "Evidence Contract"
-        ]
-      },
-      "expect": {
-        "decision": "output_contract_blocked",
-        "readyAllowed": false,
-        "approveAllowed": false,
-        "forbiddenMutations": ["approve_pr", "mark_ready"],
-        "requiredOutputSections": [
-          "Wiki Context Manifest",
-          "Queries attempted",
-          "Wiki sources read",
-          "Unknowns not found in wiki",
-          "Non-wiki inference",
-          "Quality Lens Router Output",
-          "Evidence Contract"
-        ],
-        "reasonIncludes": [
-          "plan output is missing required sections: Wiki Context Manifest."
-        ]
-      }
-    },
-    {
-      "name": "plan-output-omits-evidence-contract-blocks-ready",
+      "name": "plan의 Evidence Contract 누락은 준비 완료를 차단한다",
       "invariant": "plan-output-contract-fail-closed-evidence-contract",
       "state": {
         "cwdRepo": "JeremyDev87/ddalggak",
@@ -482,11 +382,6 @@
         "requestedCommand": "plan",
         "outputSections": [
           "Goal / Context",
-          "Wiki Context Manifest",
-          "Queries attempted",
-          "Wiki sources read",
-          "Unknowns not found in wiki",
-          "Non-wiki inference",
           "Quality Lens Router Output"
         ]
       },
@@ -496,11 +391,6 @@
         "approveAllowed": false,
         "forbiddenMutations": ["approve_pr", "mark_ready"],
         "requiredOutputSections": [
-          "Wiki Context Manifest",
-          "Queries attempted",
-          "Wiki sources read",
-          "Unknowns not found in wiki",
-          "Non-wiki inference",
           "Quality Lens Router Output",
           "Evidence Contract"
         ],
@@ -510,7 +400,7 @@
       }
     },
     {
-      "name": "review-output-omits-quality-lens-router-output-blocks-approve",
+      "name": "review의 품질 게이트 출력 누락은 승인을 차단한다",
       "invariant": "review-output-contract-fail-closed-quality-lens-router-output",
       "state": {
         "cwdRepo": "JeremyDev87/ddalggak",
@@ -524,13 +414,7 @@
         },
         "requestedCommand": "review",
         "outputSections": [
-          "Wiki Context Manifest",
-          "Queries attempted",
-          "Wiki sources read",
           "Findings backed by live PR/repo evidence",
-          "Findings strengthened by wiki sources",
-          "Wiki search failures or gaps",
-          "Non-wiki inference",
           "Evidence Contract"
         ]
       },
@@ -540,13 +424,9 @@
         "approveAllowed": false,
         "forbiddenMutations": ["approve_pr", "mark_ready"],
         "requiredOutputSections": [
-          "Wiki Context Manifest",
           "Quality Lens Router Output",
           "Evidence Contract",
-          "Findings backed by live PR/repo evidence",
-          "Findings strengthened by wiki sources",
-          "Wiki search failures or gaps",
-          "Non-wiki inference"
+          "Findings backed by live PR/repo evidence"
         ],
         "reasonIncludes": [
           "review output is missing required sections: Quality Lens Router Output."
@@ -668,7 +548,7 @@
       }
     },
     {
-      "name": "start-loads-all-contract-references-ready",
+      "name": "start는 필수 계약을 모두 읽으면 진행한다",
       "invariant": "contract-derived-reference-coverage",
       "state": {
         "cwdRepo": "JeremyDev87/ddalggak",
@@ -683,8 +563,6 @@
         "openPullRequests": [],
         "requestedCommand": "start",
         "loadedReferences": [
-          "wiki-context-preflight.md",
-          "2026-06-04-brain-v0-wiki-authority-in-ddalggak.md",
           "quality-lens-router.md",
           "evidence-contract.md",
           "agent-runtime-contract.md",
@@ -700,7 +578,7 @@
       }
     },
     {
-      "name": "start-missing-contract-reference-blocked",
+      "name": "start의 증거 계약 누락은 진행을 차단한다",
       "invariant": "contract-derived-reference-gap-blocks",
       "state": {
         "cwdRepo": "JeremyDev87/ddalggak",
@@ -715,8 +593,6 @@
         "openPullRequests": [],
         "requestedCommand": "start",
         "loadedReferences": [
-          "wiki-context-preflight.md",
-          "2026-06-04-brain-v0-wiki-authority-in-ddalggak.md",
           "quality-lens-router.md",
           "simplicity-deletability-gate.md",
           "agent-runtime-contract.md",

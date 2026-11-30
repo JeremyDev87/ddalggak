@@ -113,12 +113,11 @@ const OUTCOMES = Object.freeze({
   CLOSED_UNMERGED: new Set(["NO_ACTION", "FOLLOW_UP_REQUIRED", "BLOCKED"]),
 });
 const PROHIBITED_PUBLIC_TOKENS = Object.freeze([
-  "Wiki Context Manifest",
+  "Context Manifest",
   "Candidate ledger",
   "candidate_id",
   "governing_contract",
   "counterargument_disproof",
-  "Gate / Wiki / Scope",
   "Internal manifests",
   "ULW_LOOP_DONE",
   "Quality Lens Router",
@@ -155,6 +154,7 @@ const OBFUSCATED_CREDENTIAL_ASSIGNMENT = new RegExp(
   "u",
 );
 const PROHIBITED_PUBLIC_PATTERNS = Object.freeze([
+  ["internal gate and scope label", /Gate[ \t]*\/[ \t]*(?:[^/\r\n]+\/[ \t]*)?Scope/i],
   ["host-local path", /(?:\/Users\/|\/(?:private\/)?var\/folders\/|\/(?:private\/)?tmp\/|\/home\/|\/root\/|\/Volumes\/|~(?:[^\s\/`'"]+)?\/|\$HOME\/|[A-Z]:[\\/]Users[\\/])[^\s`'"\])}]*/i],
   ["profile-local path", /(?:^|[^\p{L}\p{N}])\.hermes\/[^\s`'"\])}]*/iu],
   ["repository or private URI", /(?:^|[^\p{L}\p{N}])(?:[A-Za-z][A-Za-z0-9+.-]*:\/\/\S+|[gG][iI][tT]@[A-Za-z0-9.-]+:[^\s`]+|(?:[A-Za-z0-9-]+\.)+[A-Za-z]{2,}\/[^\s`]+|(?:[\p{L}\p{N}_.-]+\/){1,2}[\p{L}\p{N}_.-]+#\d+\b)/u],

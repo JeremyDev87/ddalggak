@@ -14,7 +14,6 @@ The public-body activation covers public-ready summaries/findings, including pre
 Paths below and in the locale notes are relative to the installed skill root.
 
 Required references:
-- `references/wiki-context-preflight.md`
 - `references/ulw-research.md`
 - `references/ulw-epistemic-instrumentation.md`
 Conditional references (activation -> asset):
@@ -39,7 +38,6 @@ Conditional templates (activation -> asset):
   "runtime_entrypoint": "core/ulw-research/runtime.mjs",
   "runtime_subcommands": "init,accept-format,wave,claim,record-evidence,finalize,status",
   "required_references": [
-    "wiki-context-preflight.md",
     "ulw-research.md",
     "ulw-epistemic-instrumentation.md"
   ],

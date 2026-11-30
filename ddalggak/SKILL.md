@@ -45,8 +45,6 @@ user-invocable: true
 - Runtime contract language: `references/agent-runtime-contract.md` owns Task Scope Contract, Context Assembly Manifest, Resume Snapshot, Control-flow ownership, tool capability boundary, task scope contract, out-of-scope diff, scope-expansion failure.
 - Quality Lens Router Output: `references/quality-lens-router.md` owns Applicable gate families, Skipped gates, Required references, Repo/product conventions, backend-only skip. Domain gate is a lens, not a mandate.
 - React Code Quality Harness: React/Next.js, AI-generated React diff, component/hook/state/fallback/rendering boundary면 `react-code-quality-harness`와 `references/react-code-quality-harness.md`; hot path에 gate 복사 금지.
-- Wiki Context First for all subcommands: `references/wiki-context-preflight.md`; wiki-derived claim은 source path/evidence gap. `references/2026-06-04-brain-v0-wiki-authority-in-ddalggak.md`: broad `qmd://wiki` is discovery only; current-answer claims route through Brain P0/P1/domain/SSOT/control docs; raw/imported/hidden/index/log/redirect alias hits are evidence-only unless canonical/distilled.
-- Wiki Bridge: `getwiki` read-only retrieval, `setwiki` approval-gated write; `references/wiki-bridge.md` owns admission/approval boundary.
 - Evidence Contract: `references/evidence-contract.md` 기준이며 Blocking evidence gaps가 있으면 PR ready/APPROVE 금지다.
 - Conditional gate loading: 선택 command contract의 required assets를 모두 로드한다. conditional assets만 activation evidence에 따라 로드하고 skip/lightweight reason을 남긴다. Code-shape: small direct change first; why is this abstraction necessary?
 - Review policy layers: PR 후보만 Admission schema v3 → candidate disposition → lifecycle aggregate → publication authority를 거친다. Aggregate와 inline renderer는 same-process provenance와 `references/review-output-contract.md`를 유지한다. 비PR은 원문/버전/section과 sensor verdict로 검토하며 PR/SHA를 꾸미지 않는다.
@@ -69,8 +67,6 @@ user-invocable: true
 | `forge` | `references/command-forge.md` |
 | `spark` | `references/command-spark.md` |
 | `check` | `references/command-check.md` |
-| `getwiki` | `references/command-getwiki.md` |
-| `setwiki` | `references/command-setwiki.md` |
 | `ulw-loop` | `references/command-ulw-loop.md` |
 | `ulw-plan` | `references/command-ulw-plan.md` |
 | `ulw-research` | `references/command-ulw-research.md` |
@@ -90,17 +86,16 @@ user-invocable: true
 | `repo-external-write` | repo 무변경; 외부 note/memory artifact만 허용. |
 | `local-destructive` | 직접 소스 편집/GitHub 쓰기 금지; 계약으로 검증된 Git 동기화와 merged-task local cleanup만 허용. |
 | `github-write` | GitHub artifact와 ship commit/push만; source edit 없음. |
-| `approval-gated-write` | 명시 승인 후 외부 wiki write만. |
 
 ## Selected Command Context
 
 Read the selected command document linked in the command index before acting: its full metadata owns permissions, allowed artifacts, side effects, required/conditional assets, stop conditions, and completion signals. Missing or malformed selected contracts are blockers; never infer permission from sibling commands or a corpus search.
 
-The selected contract and required assets are minimum required context, not a reading allowlist. Read required assets before action, including wiki preflight for every command. Load conditional assets when activation evidence applies; record activation and skip reasons. Unknown conditions require investigation or stopping the affected action, never unknown=false. Additional reads and re-reads are allowed with a reason when new evidence warrants them. Load each later phase's command contract and applicable assets on transition, without inheriting permissions. Read public-body assets before preparing public-ready findings or previews; reading never grants publication rights. `review` publishes no summary, and zero findings make no GitHub write.
+The selected contract and required assets are minimum required context, not a reading allowlist. Read required assets before action. Load conditional assets when activation evidence applies; record activation and skip reasons. Unknown conditions require investigation or stopping the affected action, never unknown=false. Additional reads and re-reads are allowed with a reason when new evidence warrants them. Load each later phase's command contract and applicable assets on transition, without inheriting permissions. Read public-body assets before preparing public-ready findings or previews; reading never grants publication rights. `review` publishes no summary, and zero findings make no GitHub write.
 
 ### Global reference obligations
 
-`plan`/`start`/`review`: record applicable/skipped gates first via Quality Lens Router Output. Every subcommand: read `references/wiki-context-preflight.md` first; record Wiki Context Manifest. Wiki lookup/write admission: `references/wiki-bridge.md`. Evidence Contract, Simplicity / Deletability Gate and Core Invariants Reference are required for readiness/code-shape/scope/privacy/knowledge-growth judgments. Frontend/Vercel/Regression: conditional; record backend-only skip reasons.
+`plan`/`start`/`review`: record applicable/skipped gates first via Quality Lens Router Output. Evidence Contract, Simplicity / Deletability Gate and Core Invariants Reference are required for readiness/code-shape/scope/privacy/knowledge-growth judgments. Frontend/Vercel/Regression: conditional; record backend-only skip reasons.
 
 ## Conductor State File
 
@@ -172,13 +167,11 @@ Branches are purpose-centered with no generated date/time suffixes; commit/PR de
 Installation inventory only, NOT an unconditional reading list. These deterministic direct paths keep the installed payload self-contained; select reading by the command contract and evidence above.
 
 <!-- ddalggak:generated:start installation-inventory -->
-- `references/2026-06-04-brain-v0-wiki-authority-in-ddalggak.md`
 - `references/agent-runtime-contract.md`
 - `references/ci-failure-triage-loop.md`
 - `references/command-check.md`
 - `references/command-clean.md`
 - `references/command-forge.md`
-- `references/command-getwiki.md`
 - `references/command-gjc-execute.md`
 - `references/command-gjc-plan.md`
 - `references/command-gjc-team.md`
@@ -187,7 +180,6 @@ Installation inventory only, NOT an unconditional reading list. These determinis
 - `references/command-prompt.md`
 - `references/command-retro.md`
 - `references/command-review.md`
-- `references/command-setwiki.md`
 - `references/command-ship.md`
 - `references/command-spark.md`
 - `references/command-start.md`
@@ -209,7 +201,6 @@ Installation inventory only, NOT an unconditional reading list. These determinis
 - `references/gate-verdict-vocabulary.md`
 - `references/human-review-feedback-loop.md`
 - `references/issue-ready-plan.md`
-- `references/knowledge-freshness-contract.md`
 - `references/local-diff-check.md`
 - `references/merge-cleanup.md`
 - `references/plan-to-issues.md`
@@ -243,9 +234,6 @@ Installation inventory only, NOT an unconditional reading list. These determinis
 - `references/vercel-agent-skills-gates.md`
 - `references/verification-checklist.md`
 - `references/wake-resume.md`
-- `references/wiki-bridge.md`
-- `references/wiki-context-preflight.md`
-- `references/wiki-growth-triage.md`
 - `scripts/review-contract-policy.mjs`
 - `scripts/test-review-contract-exhaustive.mjs`
 - `scripts/test-review-contract-verifier.mjs`

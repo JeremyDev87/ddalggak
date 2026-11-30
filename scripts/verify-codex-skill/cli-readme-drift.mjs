@@ -94,8 +94,7 @@ export function runCliReadmeDriftChecks({
 
   const compactShowDocContracts = {
     plan: [
-      "Full procedure: `references/issue-ready-plan.md`; wiki preflight: `references/wiki-context-preflight.md`; wiki bridge: `references/wiki-bridge.md`; Brain v0 authority: `references/2026-06-04-brain-v0-wiki-authority-in-ddalggak.md`.",
-      "references/wiki-bridge.md",
+      "Full procedure: `references/issue-ready-plan.md`.",
       "Execution contract index:",
       "Router Output",
       "Evidence Contract",
@@ -122,7 +121,6 @@ export function runCliReadmeDriftChecks({
       "references/cross-review-loop.md",
       "references/review-output-contract.md",
       "references/review-comment-style.md",
-      "references/2026-06-04-brain-v0-wiki-authority-in-ddalggak.md",
       "templates/review-brief.md",
       "Execution contract index:",
       "`source_edit_allowed: false`",
@@ -157,8 +155,7 @@ export function runCliReadmeDriftChecks({
   });
   const codexCompactSubcommandContracts = {
     plan: [
-      "Full procedure: `references/issue-ready-plan.md`; wiki preflight: `references/wiki-context-preflight.md`; wiki bridge: `references/wiki-bridge.md`; Brain v0 authority: `references/2026-06-04-brain-v0-wiki-authority-in-ddalggak.md`.",
-      "references/wiki-bridge.md",
+      "Full procedure: `references/issue-ready-plan.md`.",
       "Execution contract index:",
       "base Router/Evidence",
       "activation-bound optional gates",
@@ -181,7 +178,6 @@ export function runCliReadmeDriftChecks({
       "references/cross-review-loop.md",
       "references/review-output-contract.md",
       "references/review-comment-style.md",
-      "references/2026-06-04-brain-v0-wiki-authority-in-ddalggak.md",
       "templates/review-brief.md",
       "Execution contract index:",
       "`source_edit_allowed: false`",

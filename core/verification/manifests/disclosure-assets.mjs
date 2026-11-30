@@ -40,12 +40,6 @@ export const requiredDisclosureAssetsBySubcommand = {
   check: {
     templates: [],
   },
-  getwiki: {
-    templates: [],
-  },
-  setwiki: {
-    templates: [],
-  },
   "ulw-loop": {
     templates: [],
   },
@@ -67,7 +61,6 @@ export const requiredDisclosureAssetsBySubcommand = {
 };
 
 export const requiredIssueTemplateFields = [
-  "Wiki Context Manifest",
   "Parallelization note",
   "Commit lane suggestion",
   "Owned files",
@@ -77,7 +70,6 @@ export const requiredIssueTemplateFields = [
 ];
 
 export const requiredEpicTemplateFields = [
-  "Wiki Context Manifest",
   "Parallelization note",
   "Commit lane suggestion",
   "Owned files",

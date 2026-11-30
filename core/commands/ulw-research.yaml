@@ -10,7 +10,6 @@ stop_condition: "Stop after cited claims/gaps."
 runtime_entrypoint: "core/ulw-research/runtime.mjs"
 runtime_subcommands: "init,accept-format,wave,claim,record-evidence,finalize,status"
 required_references:
-  - wiki-context-preflight.md
   - ulw-research.md
   - ulw-epistemic-instrumentation.md
 

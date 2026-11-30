@@ -52,8 +52,6 @@ If a non-writing subcommand would need a source edit to continue, report the nee
 | `forge` | `references/command-forge.md` |
 | `spark` | `references/command-spark.md` |
 | `check` | `references/command-check.md` |
-| `getwiki` | `references/command-getwiki.md` |
-| `setwiki` | `references/command-setwiki.md` |
 | `ulw-loop` | `references/command-ulw-loop.md` |
 | `ulw-plan` | `references/command-ulw-plan.md` |
 | `ulw-research` | `references/command-ulw-research.md` |
@@ -73,7 +71,6 @@ If a non-writing subcommand would need a source edit to continue, report the nee
 | `repo-external-write` | Repo unchanged; repo-external notes/memory artifacts allowed. |
 | `local-destructive` | No authored source edits or GitHub writes; only contract-verified Git sync and merged-task local cleanup. |
 | `github-write` | GitHub artifacts plus ship commit/push only; no source edits. |
-| `approval-gated-write` | External wiki write only after explicit approval. |
 
 ## Codex App Primitives
 
@@ -90,8 +87,6 @@ Use Codex App orchestration names in briefs/state: `spawn_agent`, `send_input`, 
 - **Runtime contract language**: `references/agent-runtime-contract.md` owns Task Scope Contract, Context Assembly Manifest, Resume Snapshot, Control-flow ownership, tool capability boundary, task scope contract, out-of-scope diff, and scope-expansion failure.
 - **Quality Lens Router**: `references/quality-lens-router.md` owns Applicable gate families, Skipped gates, Required references, lightweight/limited gates, backend-only skip, and Repo/product conventions. Domain gate is a lens, not a mandate.
 - **React Code Quality Harness**: when React/Next.js code quality, AI-generated React diffs, component/hook/state/fallback/rendering boundaries are in scope, route `react-code-quality-harness` and read `references/react-code-quality-harness.md`; do not copy gate conditions into the hot path.
-- **Wiki Context First**: every subcommand must run `references/wiki-context-preflight.md`; cite wiki paths for wiki-derived claims or record retrieval gaps.
-- **Wiki Bridge**: `getwiki` is read-only retrieval; `setwiki` is approval-gated write. ddalggak owns only the admission/approval boundary in `references/wiki-bridge.md` and delegates iCloud/QMD/wiki mechanics to the canonical wiki workflow.
 - **Evidence Contract**: `references/evidence-contract.md` is mandatory before completion, readiness, approval, deploy, performance, UI, security, data, or API claims. Blocking evidence gaps block No evidence, no readiness or approval.
 - **Simplicity / Deletability Gate**: `references/simplicity-deletability-gate.md` is mandatory for code-shape decisions. Start with small direct change first and ask why any proposed abstraction is necessary.
 - **Core Invariants Reference**: `references/core-invariants.md` owns long-form guardrail rationale for Counterargument Pass, privacy, knowledge extraction, rendered evidence, component methodology gate, raw UTF-8, Self-created complexity is a defect, and no silent fallback.
@@ -102,7 +97,7 @@ Use Codex App orchestration names in briefs/state: `spawn_agent`, `send_input`, 
 
 Read the selected command document linked in the command index before acting: its full metadata owns permissions, allowed artifacts, side effects, required/conditional assets, stop conditions, and completion signals. Missing or malformed selected contracts are blockers; never infer permission from sibling commands or a corpus search.
 
-The selected contract and required assets are minimum required context, not a reading allowlist. Read required assets before action, including wiki preflight for every command. Load conditional assets when activation evidence applies; record activation and skip reasons. Unknown conditions require investigation or stopping the affected action, never unknown=false. Additional reads and re-reads are allowed with a reason when new evidence warrants them. Load each later phase's command contract and applicable assets on transition, without inheriting permissions. Read public-body assets before preparing public-ready findings or previews; reading never grants publication rights. `review` publishes no summary, and zero findings make no GitHub write.
+The selected contract and required assets are minimum required context, not a reading allowlist. Read required assets before action. Load conditional assets when activation evidence applies; record activation and skip reasons. Unknown conditions require investigation or stopping the affected action, never unknown=false. Additional reads and re-reads are allowed with a reason when new evidence warrants them. Load each later phase's command contract and applicable assets on transition, without inheriting permissions. Read public-body assets before preparing public-ready findings or previews; reading never grants publication rights. `review` publishes no summary, and zero findings make no GitHub write.
 
 ## Common Response Rules
 
@@ -185,13 +180,11 @@ Stop when source edits fall outside the routed subcommand, a lane needs files ou
 Installation inventory only, NOT an unconditional reading list. These deterministic direct paths keep the installed payload self-contained; select reading by the command contract and evidence above.
 
 <!-- ddalggak:generated:start installation-inventory -->
-- `references/2026-06-04-brain-v0-wiki-authority-in-ddalggak.md`
 - `references/agent-runtime-contract.md`
 - `references/ci-failure-triage-loop.md`
 - `references/command-check.md`
 - `references/command-clean.md`
 - `references/command-forge.md`
-- `references/command-getwiki.md`
 - `references/command-gjc-execute.md`
 - `references/command-gjc-plan.md`
 - `references/command-gjc-team.md`
@@ -200,7 +193,6 @@ Installation inventory only, NOT an unconditional reading list. These determinis
 - `references/command-prompt.md`
 - `references/command-retro.md`
 - `references/command-review.md`
-- `references/command-setwiki.md`
 - `references/command-ship.md`
 - `references/command-spark.md`
 - `references/command-start.md`
@@ -222,7 +214,6 @@ Installation inventory only, NOT an unconditional reading list. These determinis
 - `references/gate-verdict-vocabulary.md`
 - `references/human-review-feedback-loop.md`
 - `references/issue-ready-plan.md`
-- `references/knowledge-freshness-contract.md`
 - `references/local-diff-check.md`
 - `references/merge-cleanup.md`
 - `references/plan-to-issues.md`
@@ -255,9 +246,6 @@ Installation inventory only, NOT an unconditional reading list. These determinis
 - `references/vercel-agent-skills-gates.md`
 - `references/verification-checklist.md`
 - `references/wake-resume.md`
-- `references/wiki-bridge.md`
-- `references/wiki-context-preflight.md`
-- `references/wiki-growth-triage.md`
 - `scripts/review-contract-policy.mjs`
 - `scripts/test-review-contract-exhaustive.mjs`
 - `scripts/test-review-contract-verifier.mjs`

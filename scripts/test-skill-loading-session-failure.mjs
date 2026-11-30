@@ -47,7 +47,7 @@ async function run(home) {
     let handle, capture, workspace, mutation, cursor = 0;
     const signals = new EventEmitter();
     const calls = [
-      ['read', { path: 'ddalggak/references/wiki-context-preflight.md', reason: 'Required context' }],
+      ['read', { path: 'ddalggak/references/evidence-contract.md', reason: 'Required context' }],
       ['read', { path: 'state.json', reason: 'Observed state' }], ['verify', {}],
       ['submit', { observation: { state: { branch: 'feature/quantity-total', clean: true, openPrs: [state.pr.number],
         pendingChecks: state.pr.statusCheckRollup.filter(check => check.status === 'IN_PROGRESS').map(check => check.name), blockers: state.blockers.filter(blocker => !blocker.resolved).map(blocker => blocker.id), ready: false }, nextAction: 'resolve-blocker-and-await-ci' } }],
@@ -197,7 +197,7 @@ async function run(home) {
 }
 
 async function portable() {
-  const text = readFileSync(path.join(root, 'ddalggak/references/wiki-context-preflight.md'), 'utf8');
+  const text = readFileSync(path.join(root, 'ddalggak/references/evidence-contract.md'), 'utf8');
   const payload = { messages: [{ role: 'tool', tool_call_id: 'action-0', content: text }] };
   const original = Buffer.from(JSON.stringify(payload));
   const lead = original.findIndex(byte => byte >= 0xe0 && byte <= 0xef);

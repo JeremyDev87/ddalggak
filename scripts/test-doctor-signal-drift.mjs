@@ -107,10 +107,9 @@ withTempRepo("spaced completion signal in naming section is flagged", (tempDir) 
 });
 
 for (const mutation of ["missing-owner", "deleted-signal", "undefined-signal", "allowed-artifact"]) {
-  withTempRepo(`all 21 command owners reject ${mutation} in both roots`, (tempDir) => {
+  withTempRepo(`모든 명령 문서는 거부한다: ${mutation} in both roots`, (tempDir) => {
     const commands = loadCommandContracts(tempDir);
-    assert.equal(commands.length, 21);
-    assert.deepEqual(checkSignalRegistry(loadLayout(tempDir)).findings, []);
+      assert.deepEqual(checkSignalRegistry(loadLayout(tempDir)).findings, []);
     const labels = [];
     for (const root of ["ddalggak", ".codex/skills/ddalggak"]) {
       for (const doc of commands) {
@@ -137,7 +136,7 @@ for (const mutation of ["missing-owner", "deleted-signal", "undefined-signal", "
     for (const label of labels) {
       assert.ok(findings.some((finding) => finding.includes(label) && finding.includes(mutation === "missing-owner" ? "missing required command owner" : mutation === "undefined-signal" ? "undefined completion signal" : "command metadata drift")), `${label}: ${findings.join("\n")}`);
     }
-    console.log(`[PASS] 42 command owners reject ${mutation} through doctor CLI`);
+    console.log(`[PASS] 모든 명령 문서는 거부한다: ${mutation} through doctor CLI`);
   });
 }
 

@@ -14,7 +14,6 @@ The public-body activation covers public-ready summaries/findings, including pre
 Paths below and in the locale notes are relative to the installed skill root.
 
 Required references:
-- `references/wiki-context-preflight.md`
 - `references/gajae-code.md`
 Conditional references (activation -> asset):
 - None.
@@ -36,7 +35,6 @@ Conditional templates (activation -> asset):
   "write_side_effects": "Approved edits; no GitHub.",
   "stop_condition": "Stop after evidence/blockers.",
   "required_references": [
-    "wiki-context-preflight.md",
     "gajae-code.md"
   ],
   "required_templates": [],

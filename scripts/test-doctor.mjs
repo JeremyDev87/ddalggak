@@ -184,7 +184,7 @@ export const cases = [
     },
   },
 {
-    name: "doctor reports malformed command contract structure",
+    name: "doctor가 잘못된 명령 계약 구조를 보고한다",
     run() {
       const fixtureRoot = writeDoctorFixture();
       const contractPath = path.join(
@@ -196,7 +196,7 @@ export const cases = [
       writeFileSync(
         contractPath,
         readFileSync(contractPath, "utf8").replace(
-          "required_references:\n  - wiki-context-preflight.md\n  - alpha.md",
+          "required_references:\n  - alpha.md",
           "required_references: [alpha.md]",
         ),
         "utf8",
@@ -211,7 +211,7 @@ export const cases = [
     },
   },
 {
-    name: "doctor reports non-list required_references",
+    name: "doctor가 목록이 아닌 required_references를 보고한다",
     run() {
       const fixtureRoot = writeDoctorFixture();
       const contractPath = path.join(
@@ -223,7 +223,7 @@ export const cases = [
       writeFileSync(
         contractPath,
         readFileSync(contractPath, "utf8").replace(
-          "required_references:\n  - wiki-context-preflight.md\n  - alpha.md",
+          "required_references:\n  - alpha.md",
           "required_references: alpha.md",
         ),
         "utf8",

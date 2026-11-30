@@ -120,10 +120,6 @@ export function assertDispatchSlashHelpers() {
       '/ddalggak start "hello world" plain-token',
     "ddalggak subcommands should build the expected slash command string",
   );
-  assert(
-    buildSlashString("getwiki", ["하린 정보"]) === '/getwiki "하린 정보"',
-    "getwiki should keep its standalone slash command prefix",
-  );
 }
 
 export async function assertResolveExecutableHelper() {
@@ -243,7 +239,6 @@ export function writeDoctorFixture() {
   const contract = [
     "command: start",
     "required_references:",
-    "  - wiki-context-preflight.md",
     "  - alpha.md",
     "required_templates:",
     "  - brief.md",
@@ -274,16 +269,11 @@ export function writeDoctorFixture() {
     "",
   ].join("\n");
   const alpha = "# alpha\n\nUse `templates/brief.md`.\n";
-  const wikiPreflight = "# wiki preflight\n\nFixture wiki-context preflight.\n";
   const brief = "# brief\n\nEnd with LANE DONE.\n";
   for (const root of DOCTOR_FIXTURE_ROOTS) {
     write(path.join(root, "SKILL.md"), root === "ddalggak" ? skill : skill.replace("## 명명 규칙", "## Completion Signals"));
     write(path.join(root, "references", "command-start.md"), commandOwner);
     write(path.join(root, "references", "alpha.md"), alpha);
-    write(
-      path.join(root, "references", "wiki-context-preflight.md"),
-      wikiPreflight,
-    );
     write(path.join(root, "templates", "brief.md"), brief);
     for (const [name, signal] of [["worker", "LANE_READY"], ["review", "REVIEW_DONE"], ["fix", "FIX_DONE"]]) {
       write(path.join(root, "templates", `${name}-brief.md`), `# ${name} brief\n\nEnd with ${signal}.\n`);

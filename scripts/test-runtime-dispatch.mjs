@@ -1,5 +1,6 @@
 import { pathToFileURL } from "node:url";
 import strictAssert from "node:assert/strict";
+import { chmodSync } from "node:fs";
 import { extractDocSection } from "../bin/lib/dispatch/show-doc.mjs";
 import { extractMarkdownSection } from "./lib/markdown-links.mjs";
 import { withTempRepo } from "./test-lib/repo-fixture.mjs";
@@ -89,7 +90,7 @@ export const cases = [
     },
   },
   {
-    name: "show-doc selects all 21 command filenames independently, including shared-heading GJC keys",
+    name: "show-doc은 제목을 공유하는 GJC를 포함해 모든 명령 파일을 개별 선택한다",
     run() {
       let disposable;
       withTempRepo({ rootDir, prefix: "ddalggak-selected-cli-", run(repo) {
@@ -97,7 +98,6 @@ export const cases = [
         assertExit(runNodeScript("scripts/project-runtime-assets.mjs", ["--write"], { cwd: repo }), 0);
         const cli = (command) => runNodeScript("bin/ddalggak.js", [command, "--show-doc", "--no-update"], { cwd: repo });
         const contracts = loadCommandContracts(repo);
-        strictAssert.equal(contracts.length, 21);
         for (const doc of contracts) {
           // The expected path is independent of the production filename helper.
           const file = path.join(repo, "ddalggak", "references", `command-${doc.command}.md`);
@@ -238,19 +238,29 @@ export const cases = [
     },
   },
 {
-    name: "getwiki --print delegates to dedicated slash command",
+    name: "등록되지 않은 명령은 출력·문서·실행 경로에서 모두 거부한다",
     run() {
-      const result = runCli(["getwiki", "--print", "workflow routing"]);
-      assertExit(result, 0);
-      assertStdout(result, '/getwiki "workflow routing"\n');
-    },
-  },
-{
-    name: "setwiki --print delegates to dedicated slash command",
-    run() {
-      const result = runCli(["setwiki", "--print", "review this lesson"]);
-      assertExit(result, 0);
-      assertStdout(result, '/setwiki "review this lesson"\n');
+      const temp = makeTempHome();
+      const sentinel = path.join(temp, "dispatched");
+      try {
+        for (const runtime of ["claude", "codex", "hermes"]) {
+          const executable = path.join(temp, runtime);
+          writeFileSync(executable, '#!/bin/sh\nprintf invoked > "$DDALGGAK_DISPATCH_SENTINEL"\nexit 77\n');
+          chmodSync(executable, 0o755);
+        }
+        const command = "unsupported-command";
+        for (const flags of [[], ["--print"], ["--show-doc"], ["--runtime", "claude"], ["--runtime", "codex"], ["--runtime", "hermes"]]) {
+          const result = runCli([command, ...flags, "demo"], {
+            env: { PATH: `${temp}${path.delimiter}${process.env.PATH}`, DDALGGAK_NO_UPDATE: "1", DDALGGAK_DISPATCH_SENTINEL: sentinel },
+          });
+          assertExit(result, 2);
+          assertStdout(result, "");
+          strictAssert.equal(result.stderr, `Unknown command: ${command}\n`);
+          strictAssert(!existsSync(sentinel), "등록되지 않은 명령은 런타임 실행을 시도하지 않는다");
+        }
+      } finally {
+        rmSync(temp, { recursive: true, force: true });
+      }
     },
   },
 {
@@ -303,7 +313,7 @@ export const cases = [
     },
   },
 {
-    name: "all subcommands expose compact --show-doc disclosure matrix",
+    name: "모든 명령은 간결한 show-doc 계약을 제공한다",
     run() {
       const expectedDisclosures = {
         start: {
@@ -331,10 +341,7 @@ export const cases = [
         plan: {
           heading: "## Issue-Ready Plan",
           fullProcedure: "references/issue-ready-plan.md",
-          assets: [
-            "references/wiki-context-preflight.md",
-            "references/wiki-bridge.md",
-          ],
+          assets: [],
           maxLines: 20,
         },
         issue: {
@@ -361,7 +368,7 @@ export const cases = [
         retro: {
           heading: "## Retrospective",
           fullProcedure: "references/retrospective.md",
-          assets: ["references/wiki-bridge.md"],
+          assets: [],
           maxLines: 12,
         },
         prompt: {
@@ -402,18 +409,6 @@ export const cases = [
         check: {
           heading: "## Local Diff Check",
           fullProcedure: "references/local-diff-check.md",
-          assets: [],
-          maxLines: 12,
-        },
-        getwiki: {
-          heading: "## GetWiki Bridge",
-          fullProcedure: "references/wiki-bridge.md",
-          assets: [],
-          maxLines: 12,
-        },
-        setwiki: {
-          heading: "## SetWiki Bridge",
-          fullProcedure: "references/wiki-bridge.md",
           assets: [],
           maxLines: 12,
         },

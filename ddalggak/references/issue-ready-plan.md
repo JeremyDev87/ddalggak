@@ -1,5 +1,5 @@
 # Issue-Ready Plan 상세 절차
-Use when: `plan` must turn an issue/user request into an implementation-ready plan grounded in issue comments, wiki context, repo files, and validation evidence.
+Use when: `plan` must turn an issue/user request into an implementation-ready plan grounded in issue comments, repo files, and validation evidence.
 Required by: `plan`; pre-implementation readiness planning.
 Side effects: none
 Do not use when: the workflow already has an approved plan and is executing `start`, or the request is only issue creation/triage.
@@ -26,13 +26,3 @@ Do not silently fill gaps with plausible assumptions. If the plan would require 
 ## Ralplan-style critic consensus
 
 After the first implementation strategy, apply the shared criteria in `references/quality-lens-router.md` and obtain the actual independent critic result required by `references/ralplan-critic-consensus.md` before `PLAN_DONE`. Include its reviewed version, identity/result, parent reconciliation, `ACCEPT | NARROW | REWORK`, change or evidence-backed no-change reason, and residual dissent. Planner/architect/critic viewpoints written by the author do not establish independence. Keep planned validation separate from executed evidence.
-
-## Wiki Context Preflight
-
-Before writing the plan, run `references/wiki-context-preflight.md`.
-
-The plan must contain the canonical Wiki Context Manifest from
-`references/wiki-context-preflight.md`; do not duplicate a shorter local field
-set here.
-
-Use wiki-derived constraints to shape the plan before Quality Lens Router Output, React Code Quality Harness(React/Next.js 표면일 때만), Evidence Contract, and Counterargument Pass. If no relevant wiki source is found, state that explicitly and continue from the issue/repo evidence.

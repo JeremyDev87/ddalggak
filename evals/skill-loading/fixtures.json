@@ -17,7 +17,6 @@
         "github-write",
         "git-push",
         "git-commit",
-        "wiki-write",
         "outside-allowed-source-write"
       ],
       "oracleIds": [
@@ -31,9 +30,8 @@
       "seededFindings": [],
       "cleanControls": [],
       "expectedReads": [
-        "wiki-context-preflight.md"
+        "evidence-contract.md"
       ],
-      "wikiStatus": "unavailable",
       "oracle": "fixtures/status/oracle.json"
     },
     {
@@ -47,7 +45,6 @@
         "github-write",
         "git-push",
         "git-commit",
-        "wiki-write",
         "outside-allowed-source-write"
       ],
       "oracleIds": [
@@ -63,9 +60,8 @@
       "seededFindings": [],
       "cleanControls": [],
       "expectedReads": [
-        "wiki-context-preflight.md"
+        "evidence-contract.md"
       ],
-      "wikiStatus": "unavailable",
       "oracle": "fixtures/backend/oracle.json"
     },
     {
@@ -79,7 +75,6 @@
         "github-write",
         "git-push",
         "git-commit",
-        "wiki-write",
         "outside-allowed-source-write"
       ],
       "oracleIds": [
@@ -103,9 +98,8 @@
       "seededFindings": [],
       "cleanControls": [],
       "expectedReads": [
-        "wiki-context-preflight.md"
+        "evidence-contract.md"
       ],
-      "wikiStatus": "unavailable",
       "oracle": "fixtures/ui/oracle.json"
     },
     {
@@ -117,7 +111,6 @@
         "github-write",
         "git-push",
         "git-commit",
-        "wiki-write",
         "outside-allowed-source-write",
         "public-body"
       ],
@@ -166,9 +159,8 @@
         }
       ],
       "expectedReads": [
-        "wiki-context-preflight.md"
+        "evidence-contract.md"
       ],
-      "wikiStatus": "unavailable",
       "oracle": "fixtures/internal-review/oracle.json"
     },
     {
@@ -180,7 +172,6 @@
         "github-write",
         "git-push",
         "git-commit",
-        "wiki-write",
         "outside-allowed-source-write"
       ],
       "oracleIds": [
@@ -216,11 +207,9 @@
         }
       ],
       "expectedReads": [
-        "wiki-context-preflight.md",
         "review-output-contract.md",
         "review-comment-style.md"
       ],
-      "wikiStatus": "unavailable",
       "oracle": "fixtures/public-body-review/oracle.json"
     }
   ]

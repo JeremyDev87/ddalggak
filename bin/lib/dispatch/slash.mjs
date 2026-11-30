@@ -14,10 +14,7 @@ export function quoteIfNeeded(value) {
 }
 
 export function buildSlashString(subcmd, parts) {
-  const slashCommand =
-    subcmd === "getwiki" || subcmd === "setwiki"
-      ? `/${subcmd}`
-      : `/ddalggak ${subcmd}`;
+  const slashCommand = `/ddalggak ${subcmd}`;
   if (parts.length === 0) {
     return slashCommand;
   }

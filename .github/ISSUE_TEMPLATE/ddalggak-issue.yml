@@ -29,7 +29,7 @@ body:
     id: source_of_truth
     attributes:
       label: 원본 근거 / Source of Truth
-      description: 이 issue의 근거가 되는 공개 문서, 이슈, PR, wiki 링크를 제공하세요.
+      description: 이 issue의 근거가 되는 공개 문서, 이슈, PR 링크를 제공하세요.
       placeholder: "예: https://docs.github.com/... 또는 #123 이슈"
     validations:
       required: true

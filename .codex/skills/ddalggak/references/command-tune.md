@@ -14,7 +14,6 @@ The public-body activation covers public-ready summaries/findings, including pre
 Paths below and in the locale notes are relative to the installed skill root.
 
 Required references:
-- `references/wiki-context-preflight.md`
 - `references/tune-goal.md`
 Conditional references (activation -> asset):
 - None.
@@ -36,7 +35,6 @@ Conditional templates (activation -> asset):
   "write_side_effects": "Brief only; no source, GitHub, or git mutation.",
   "stop_condition": "Stop after a scoped brief or explicit blockers.",
   "required_references": [
-    "wiki-context-preflight.md",
     "tune-goal.md"
   ],
   "required_templates": [],

@@ -3,7 +3,7 @@
 
 Use when: Extract reusable lessons after merge without transient memory.
 Required by: `retro` command.
-Side effects: Repo-external writes only: the retrospective note under ~/workspace/retrospective/ (or the RETRO_DIR override) and memory files or memory-update request artifacts; skill/wiki changes stay proposal-only (wiki via the approval-gated setwiki bridge); no writes to any path inside the repository.
+Side effects: Repo-external writes only: the retrospective note under ~/workspace/retrospective/ (or the RETRO_DIR override) and memory files or memory-update request artifacts; skill changes stay proposal-only; no writes to any path inside the repository.
 Do not use when: Outside this command's scope or permissions. Stop after reusable lessons are separated from transient incident records.
 
 This command document and its required assets are the minimum required context, not a reading allowlist.
@@ -14,10 +14,8 @@ The public-body activation covers public-ready summaries/findings, including pre
 Paths below and in the locale notes are relative to the installed skill root.
 
 Required references:
-- `references/wiki-context-preflight.md`
 - `references/retrospective.md`
 - `references/retrospective-workflow.md`
-- `references/wiki-growth-triage.md`
 Conditional references (activation -> asset):
 - None.
 
@@ -35,13 +33,11 @@ Conditional templates (activation -> asset):
   "github_write_allowed": false,
   "purpose": "Extract reusable lessons after merge without transient memory.",
   "mode": "repo-external-write",
-  "write_side_effects": "Repo-external writes only: the retrospective note under ~/workspace/retrospective/ (or the RETRO_DIR override) and memory files or memory-update request artifacts; skill/wiki changes stay proposal-only (wiki via the approval-gated setwiki bridge); no writes to any path inside the repository.",
+  "write_side_effects": "Repo-external writes only: the retrospective note under ~/workspace/retrospective/ (or the RETRO_DIR override) and memory files or memory-update request artifacts; skill changes stay proposal-only; no writes to any path inside the repository.",
   "stop_condition": "Stop after reusable lessons are separated from transient incident records.",
   "required_references": [
-    "wiki-context-preflight.md",
     "retrospective.md",
-    "retrospective-workflow.md",
-    "wiki-growth-triage.md"
+    "retrospective-workflow.md"
   ],
   "required_templates": [],
   "output_contract": {
@@ -58,6 +54,6 @@ Conditional templates (activation -> asset):
 
 Full procedure: `references/retrospective.md`.
 
-Separate durable reusable knowledge from incident records. Use `references/wiki-bridge.md` for setwiki admission: default review-only, explicit approval before wiki write. PR numbers, commit SHAs, and single-session completion logs are not durable reusable knowledge unless generalized into harness-engineering/*, principles/*, frontend/*, or llm-wiki/* patterns.
+Separate durable reusable knowledge from incident records. PR numbers, commit SHAs, and single-session completion logs are not durable reusable knowledge unless generalized into reusable patterns.
 
 ---

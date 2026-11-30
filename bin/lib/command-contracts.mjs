@@ -112,7 +112,6 @@ ${commandLines}
 
 Claude Code legacy:
   Non-setup subcommands dispatch to claude CLI as /ddalggak <subcommand>.
-  getwiki/setwiki delegate directly to /getwiki and /setwiki.
   Use --print to print the slash command without spawning claude CLI.
 
 Options:
@@ -130,8 +129,6 @@ Examples:
   ddalggak gjc-execute --print "Delegate approved execution"
   ddalggak gjc-team --print "Delegate parallel team work"
   ddalggak spark --print "Draft the next runtime goal"
-  ddalggak getwiki --print "workflow routing"
-  ddalggak setwiki --print "review this lesson"
   ddalggak profile hermes --dry-run
   ddalggak status
 

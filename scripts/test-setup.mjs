@@ -49,7 +49,7 @@ export const cases = [
     },
   },
 {
-    name: "profile hermes --dry-run proposes patch without writing CLAUDE.md",
+    name: "Hermes 프로필 미리보기는 CLAUDE.md를 쓰지 않고 패치만 제시한다",
     run() {
       const claudeHome = makeTempHome();
       const result = runCli(["profile", "hermes", "--dry-run"], {
@@ -72,8 +72,6 @@ export const cases = [
         "issue → plan → start → ship → review",
         "stdout",
       );
-      assertIncludes(result.stdout, "getwiki", "stdout");
-      assertIncludes(result.stdout, "setwiki", "stdout");
       assertIncludes(result.stdout, "Never merge", "stdout");
       assert(
         !existsSync(path.join(claudeHome, "CLAUDE.md")),
@@ -86,7 +84,7 @@ export const cases = [
     },
   },
 {
-    name: "profile hermes --print-claude-md-patch reads existing profile but does not modify it",
+    name: "Hermes 프로필 패치는 병합 금지 경계를 제안하고 기존 파일을 보존한다",
     run() {
       const claudeHome = makeTempHome();
       const claudeMd = path.join(claudeHome, "CLAUDE.md");
@@ -103,12 +101,7 @@ export const cases = [
       );
       assertIncludes(
         result.stdout,
-        "+- Before `plan` and before `review`, run or delegate `getwiki`",
-        "stdout",
-      );
-      assertIncludes(
-        result.stdout,
-        "+- Treat `setwiki` as approval-gated",
+        "Never merge",
         "stdout",
       );
       assert(

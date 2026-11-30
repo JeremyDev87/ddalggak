@@ -6,10 +6,10 @@ This directory owns domain-specific contract data consumed by the ddalggak verif
 - `subcommands.mjs`: subcommand execution contracts, mode permission profiles, required subcommands, and headings.
 - `hot-path.mjs`: always-loaded SKILL.md hot-path anchors and banned terms.
 - `gate-contracts.mjs`: quality-lens router/gate family contracts and gate-stage/activation checks.
-- `reference-anchors.mjs`: reference-document, regression-library, wiki/readme anchor contracts.
+- `reference-anchors.mjs`: reference-document, regression-library, readme anchor contracts.
 - `package-files.mjs`: generated required package-file list.
 
-The package list includes the 42 command documents, localized fragment sources,
+The package list includes all command documents, localized fragment sources,
 fixture/oracle files, and portable offline quality harness. Runtime distributions,
 plugin directories, and private authentication data are never packaged.
 

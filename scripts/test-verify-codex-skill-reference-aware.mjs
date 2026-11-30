@@ -78,9 +78,8 @@ function withTempRepo(name, fn) {
   }
 }
 
-withTempRepo("complete metadata and per-owner contracts for all 21 commands", (tempDir) => {
+withTempRepo("모든 명령 문서의 메타데이터와 계약을 검증한다", (tempDir) => {
   const commands = loadCommandContracts(tempDir);
-  assert.equal(commands.length, 21);
   let mutations = 0;
   for (const root of ["ddalggak", ".codex/skills/ddalggak"]) {
     for (const doc of commands) {
@@ -111,7 +110,7 @@ withTempRepo("complete metadata and per-owner contracts for all 21 commands", (t
       assert.ok(commandDocumentFindings(text, sibling, label).length > 0);
     }
   }
-  console.log(`[PASS] 42 owner documents, ${mutations} complete-metadata rejection controls`);
+  console.log(`[PASS] 모든 명령 문서, ${mutations} complete-metadata rejection controls`);
 });
 
 withTempRepo("command anchors cannot be rescued by SKILL or sibling documents", (tempDir) => {

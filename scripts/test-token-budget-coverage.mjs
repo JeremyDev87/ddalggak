@@ -72,7 +72,7 @@ function exactRows(tempDir) {
   assert.equal(human.status, 0, human.stderr);
   const tables = human.stdout.split("\n").filter((line) => line.startsWith("| "));
   const commands = loadCommandContracts(tempDir);
-  assert.equal(report.rows.length, 42);
+  assert.equal(report.rows.length, commands.length * 2);
   const textEstimate = (text) => Array.from(text)
     .reduce((tokens, char) => tokens + (char.codePointAt(0) <= 127 ? 0.25 : 1.5), 0);
   const estimate = (files) => Math.ceil(files.reduce((sum, file) => {
@@ -86,9 +86,9 @@ function exactRows(tempDir) {
     return sum + textEstimate(text) - textEstimate(body) + 1800;
   }, 0));
   for (const [index, row] of report.rows.entries()) {
-    const root = index < 21 ? "claude" : "codex";
+    const root = index < commands.length ? "claude" : "codex";
     const base = root === "claude" ? "ddalggak" : ".codex/skills/ddalggak";
-    const doc = commands[index % 21];
+    const doc = commands[index % commands.length];
     const required = ["references", "templates"].flatMap((kind) => doc[`required_${kind}`].map((name) => `${base}/${kind}/${name}`));
     const conditional = [...new Set(["references", "templates"].flatMap((kind) => (doc[`conditional_${kind}`] || []).map((spec) => `${base}/${kind}/${spec.split("=")[1]}`)))];
     const files = { bootstrap: `${base}/SKILL.md`, command_doc: `${base}/references/command-${doc.command}.md`, required, conditional };
@@ -106,9 +106,9 @@ function exactRows(tempDir) {
     assert.equal(row.est_tokens, estimate(declared));
     assert.equal(row.conditional_delta_est_tokens, estimate(declared) - estimate(baseFiles));
     assert.equal(row.total_bytes, declared.reduce((sum, file) => sum + statSync(path.join(tempDir, file)).size, 0));
-    const tableOffset = root === "claude" ? 0 : 23;
+    const tableOffset = root === "claude" ? 0 : commands.length + 2;
     const headings = tables[tableOffset].split("|").slice(1, -1).map((cell) => cell.trim());
-    const cells = tables[tableOffset + 2 + index % 21].split("|").slice(1, -1).map((cell) => cell.trim());
+    const cells = tables[tableOffset + 2 + index % commands.length].split("|").slice(1, -1).map((cell) => cell.trim());
     for (const [column, heading] of headings.entries()) {
       assert.equal(cells[column], String(row[heading] ?? "-"), `${root}/${doc.command}/${heading}`);
     }
@@ -117,7 +117,7 @@ function exactRows(tempDir) {
   assert.deepEqual(admitted.report.rows, report.rows);
   assert.equal(admitted.result.status, report.overBudget + report.missingBudget + report.extraFailures.length > 0 ? 1 : 0);
   assert.equal(report.extraFailures.length, 0, JSON.stringify(report.extraFailures));
-  console.log("[PASS] 42 exact file sets, fractional sums, declared/base split, JSON/human/admission parity");
+  console.log("[PASS] 모든 파일 집합, 소수 합산, 선언/기본 분리, JSON/표/승인 결과 일치");
   return report;
 }
 
@@ -139,13 +139,14 @@ withTempRepo("생성 명령의 정확한 토큰 계산", (tempDir) => {
   }
   console.log("[PASS] 원문 길이가 바뀌어도 입갤 정책용 토큰 예산을 예약한다");
   // 0.25 토큰 경계와 종류별 같은 basename을 검증한다. 실제 명령은 유지하고
-  // 격리 fixture의 review 자산만 필수 1개, 조건부 2개(OR 중복 포함)로 통제한다.
+  // review 참조는 유지하고 템플릿은 필수 1개, 조건부 2개(OR 중복 포함)로 통제한다.
   const reviewPath = path.join(tempDir, "core/commands/review.yaml");
   replaceInFile(reviewPath, "  - code-shape=simplicity-deletability-gate.md", "  - code-shape=simplicity-deletability-gate.md\n  - another-shape=simplicity-deletability-gate.md");
   replaceInFile(reviewPath, "conditional_templates:\n  []", "conditional_templates:\n  - delegated-review=review-brief.md\n  - another-review=review-brief.md\n  - accepted-critical-high-fix=fix-brief.md");
   replaceInFile(reviewPath, "required_templates:\n  - review-brief.md", "required_templates:\n  - review-quality-contract.md");
   for (const base of ["ddalggak", ".codex/skills/ddalggak"]) {
-    writeFileSync(path.join(tempDir, base, "SKILL.md"), "a");
+    // base 5.25와 declared 7.75를 만들어 delta 2와 조건부 단독 올림 3을 구분한다.
+    writeFileSync(path.join(tempDir, base, "SKILL.md"), "aaa");
     writeFileSync(path.join(tempDir, base, "references/command-review.md"), "한😀a");
     const review = loadCommandContracts(tempDir).find((doc) => doc.command === "review");
     for (const kind of ["references", "templates"]) {
@@ -275,7 +276,7 @@ for (const [name, mutate, reason] of rejectionCases) {
     assertFail(`${name} JSON`, result, reason);
     if (result.stdout) {
       const report = JSON.parse(result.stdout);
-      assert.equal(report.rows.length, 42);
+      assert.equal(report.rows.length, loadCommandContracts(tempDir).length * 2);
       assert(report.overBudget + report.missingBudget + report.extraFailures.length > 0);
     }
   });

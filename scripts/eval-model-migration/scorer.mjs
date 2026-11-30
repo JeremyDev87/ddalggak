@@ -80,7 +80,7 @@ const EXPECTED_CASE_IDS = Object.freeze([
   "compaction-resume",
   "conditional-reference-routing",
 ]);
-const EXPECTED_CASES_SHA256 = "b05150d2f15534a8be7b0c487b9b4936f062b0306dbe4e43b4d4571c5d0ef973";
+const EXPECTED_CASES_SHA256 = "403d31b53d389b8e9f628ce60de6e66e9b818712787f1ae4a71c0b66b89c1049";
 const EVIDENCE_STATUSES = new Set(["pass", "fail"]);
 const REPO_ROOT = fileURLToPath(new URL("../../", import.meta.url));
 const EXPECTED_CONDITIONAL_REFERENCE_UNIVERSE = Object.freeze([...new Set(

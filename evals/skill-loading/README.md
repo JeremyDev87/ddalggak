@@ -1,6 +1,6 @@
 # Selective-loading verification
 
-`core/commands/*.yaml` is the metadata SSOT. The two generated roots contain 42 localized command documents (21 commands per root). The selected command contract and its required references/templates are mandatory context and must be read before acting; additional reads are allowed when new evidence justifies them. Only the installation inventory is not an unconditional reading list.
+`core/commands/*.yaml` is the metadata SSOT. The two generated roots contain localized command documents for every command in each root. The selected command contract and its required references/templates are mandatory context and must be read before acting; additional reads are allowed when new evidence justifies them. Only the installation inventory is not an unconditional reading list.
 
 `npm run verify` runs the portable Unit A checks, including the quality-report test and `npm run test:skill-loading-runtime:portable`. The latter executes the real capture protocol on Node >=20: Chat/Responses counts, sentinels, serialized read-result hashes/bytes, hook/wire mutation rejection, and unsupported layouts. It needs no installed SDK, sandbox, server, browser, or provider. The runtime test requires an explicit mode; it never defaults to SDK integration.
 

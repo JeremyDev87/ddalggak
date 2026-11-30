@@ -20,13 +20,13 @@ Execution contract index:
 
 Command contract: `github-write`, `source_edit_allowed: false`; local review results and authorized verified inline comments on the requested PR only. Compatibility change: automatic accepted-fix loops and top-level verdict/summary publication are removed; `review-fix` and summary renderer APIs remain inspect-only compatibility.
 
-Full procedure: `references/cross-review-loop.md`; public renderer: `references/review-output-contract.md` + `references/review-comment-style.md`; wiki authority: `references/2026-06-04-brain-v0-wiki-authority-in-ddalggak.md`; mandatory independent review brief: `templates/review-brief.md`.
+Full procedure: `references/cross-review-loop.md`; public renderer: `references/review-output-contract.md` + `references/review-comment-style.md`; mandatory independent review brief: `templates/review-brief.md`.
 
 Execution contract index:
 - Resolve explicit PR/file/document/context scope and exact source/version/section; never fabricate Git/PR metadata for non-PR review.
 - Codex/Claude Code PRs require two independent first results, both substantive reciprocal responses, and leader source/counterevidence recheck. Non-PR and other runtimes retain the single independent-review path. Missing required results blocks completion.
 - PR only: live lifecycle/head/diff/files/checks/requirements and v3 admission/aggregate/provenance remain required. Merged emits `REVIEW_STOPPED_PR_MERGED`; uncertain lifecycle is `BLOCKED`.
-- Run Wiki Context Preflight and Router/Evidence; optional gates remain activation-bound. Findings separate live evidence, wiki rationale, inference, and retrieval gaps.
+- Run Router/Evidence; optional gates remain activation-bound. Findings separate live evidence, inference, and evidence gaps.
 - Publish only two-sentence inline findings with exact anchor and body/location/URL readback; zero findings/read-only/non-PR means no writes. Keep summary/verdict in chat. No source fix, commit/push, formal approval, top-level verdict, thread reply/resolve, or CI rerun.
 
 # status
@@ -43,11 +43,11 @@ Read-only snapshot: fetch/prune, status, branch/upstream, worktrees, open PRs, l
 
 ## Issue-Ready Plan
 
-Full procedure: `references/issue-ready-plan.md`; wiki preflight: `references/wiki-context-preflight.md`; wiki bridge: `references/wiki-bridge.md`; Brain v0 authority: `references/2026-06-04-brain-v0-wiki-authority-in-ddalggak.md`.
+Full procedure: `references/issue-ready-plan.md`.
 
 Execution contract index:
 - Identify Goal, Source Of Truth, Non-Goals, Context Recovery Anchors, Assumptions/Unknowns.
-- Provide the Wiki Context Manifest, Router Output, and Evidence Contract; all other gates follow when activation evidence applies.
+- Provide the Router Output and Evidence Contract; all other gates follow when activation evidence applies.
 - Add Frontend/Vercel/Regression details only when applicable, plus React code quality details only when applicable, with skip or lightweight reason otherwise.
 - Plan Issue-PR Strategy: one PR per issue by default, conflict fallback only with proof, Parallelization Decision, Must not touch, evidence, commit message.
 
@@ -89,7 +89,7 @@ Validate current changes, preserve What/Why in commit and PR body following SKIL
 
 Full procedure: `references/retrospective.md`.
 
-Separate durable reusable knowledge from incident records. Use `references/wiki-bridge.md` for setwiki admission: default review-only, explicit approval before wiki write. PR numbers, commit SHAs, and single-session completion logs are not durable reusable knowledge unless generalized into harness-engineering/*, principles/*, frontend/*, or llm-wiki/* patterns.
+Separate durable reusable knowledge from incident records. PR numbers, commit SHAs, and single-session completion logs are not durable reusable knowledge unless generalized into reusable patterns.
 
 ---
 
@@ -132,26 +132,6 @@ Full procedure: `references/spark-goal.md`; copyable runtime goal sentence, vali
 Full procedure: `references/local-diff-check.md`.
 
 Read-only local diff review. No GitHub comments and no source edits. Report Critical/High/Medium/Low with concrete suggestions.
-
----
-
-# getwiki
-
-## GetWiki Bridge
-
-Full procedure: `references/wiki-bridge.md`; Brain v0 authority: `references/2026-06-04-brain-v0-wiki-authority-in-ddalggak.md`.
-
-Delegate to dedicated `/getwiki` for read-only retrieval. Preserve source paths or retrieval gaps; do not mutate wiki files.
-
----
-
-# setwiki
-
-## SetWiki Bridge
-
-Full procedure: `references/wiki-bridge.md`; Brain v0 authority: `references/2026-06-04-brain-v0-wiki-authority-in-ddalggak.md`.
-
-Delegate to dedicated `/setwiki` for approval-gated write workflow. Require explicit approval before wiki mutation; do not inline iCloud/QMD mechanics.
 
 ---
 

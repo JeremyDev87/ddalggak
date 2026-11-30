@@ -53,4 +53,4 @@ A scenario must name the literal command/action, inputs, artifact path, and bina
 
 - Do not introduce `.omo` CLI state management, `omo ulw-loop`, or Codex `teammode` as ddalggak dependencies.
 - Do not expand `source_edit_allowed`, `github_write_allowed`, deploy, merge, release, publish, or public-write authority.
-- Do not replace ddalggak evidence-contract, wiki-context-preflight, simplicity/deletability, or handoff rules; this reference layers sizing and QA-channel rigor onto them.
+- Do not replace ddalggak evidence-contract, simplicity/deletability, or handoff rules; this reference layers sizing and QA-channel rigor onto them.

@@ -14,7 +14,6 @@ The public-body activation covers public-ready summaries/findings, including pre
 Paths below and in the locale notes are relative to the installed skill root.
 
 Required references:
-- `references/wiki-context-preflight.md`
 - `references/plan-to-issues.md`
 Conditional references (activation -> asset):
 - None.
@@ -37,7 +36,6 @@ Conditional templates (activation -> asset):
   "write_side_effects": "Create/edit GitHub issues and comments only; no repository source edits.",
   "stop_condition": "Stop after live issue URLs/labels/assignees/body UTF-8 verification or on metadata permission failure.",
   "required_references": [
-    "wiki-context-preflight.md",
     "plan-to-issues.md"
   ],
   "required_templates": [

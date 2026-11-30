@@ -78,7 +78,7 @@ Persist this four-value result in session state as `review.final_verdict`. Keep 
 
 ## Risk-Adaptive References
 
-The base review path keeps this contract plus current-head, wiki, quality, evidence, and cross-review procedure. Load these extra references only when triggered:
+The base review path keeps this contract plus current-head, quality, evidence, and cross-review procedure. Load these extra references only when triggered:
 
 - code-shape risk: `references/simplicity-deletability-gate.md`;
 - scope or privacy risk: `references/core-invariants.md`;

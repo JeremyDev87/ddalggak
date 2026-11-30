@@ -1,8 +1,8 @@
 # Retrospective Workflow Reference
-Use when: a `retro` run executes the retrospective steps: PR confirmation, note writing, memory extraction, completion report, and wiki registration.
+Use when: a `retro` run executes the retrospective steps: PR confirmation, note writing, memory extraction, and completion report.
 Required by: `retro`; every retrospective artifact written outside the repository.
 Side effects: repo-external writes only (retrospective notes, memory artifacts); never edits repository files.
-Do not use when: the work would write any path inside the repository, or a wiki write would bypass the approval-gated `setwiki` bridge.
+Do not use when: the work would write any path inside the repository.
 
 `ddalggak retro` runs after a PR merge or after a completed session when the user explicitly chooses a session-based retrospective. It writes retrospective artifacts only; it does not edit source code.
 
@@ -12,7 +12,6 @@ The canonical contract is `write_side_effects` in `core/commands/retro.yaml`; re
 
 - **Allowed**: the retrospective note under `~/workspace/retrospective/` (or the `RETRO_DIR` override path), and memory files or memory-update request artifacts in the runtime memory directory.
 - **Forbidden**: no writes to any path inside the repository — source, docs, or config alike, with no exceptions. The permission table's source-edit ❌ covers every repo path.
-- **Wiki**: never written directly; only approval-gated `/setwiki` proposals through the `wiki-bridge.md` bridge.
 - Improvements to the ddalggak skill or its permission tables stay proposal-only inside the retrospective note.
 
 ## Target selection
@@ -54,7 +53,7 @@ Use this structure:
 
 ## 지식 추출 분리
 - one-off incident record: facts tied only to this PR/session/environment
-- reusable knowledge extraction: durable rule classified under `harness-engineering/*`, `principles/*`, `frontend/*`, or `llm-wiki/*`
+- reusable knowledge extraction: durable rule classified under `harness-engineering/*`, `principles/*`, or `frontend/*`
 - do not turn PR numbers, commit SHAs, or single-session completion logs into durable guidance unless generalized
 
 ## 아키텍처 정리 (해당 시)
@@ -65,7 +64,7 @@ Use this structure:
 
 ## Storage and reporting
 
-Before classifying any lesson as a memory or wiki candidate, load `references/wiki-growth-triage.md` and apply its triage criteria: assign each lesson to exactly one primary classification lane (immediate guardrail / reference-template / verifier-script / GitHub issue / defer-reject) and run the getwiki deduplication check before proposing it as a memory artifact or a setwiki bridge candidate.
+For memory candidates, assign each lesson to exactly one primary classification lane (immediate guardrail / reference-template / verifier-script / GitHub issue / defer-reject) and compare existing memory and project instructions before proposing a non-duplicate memory artifact.
 
 Default path:
 
@@ -80,5 +79,3 @@ Completion line:
 ```text
 RETRO_DONE PR#<N>: 파일=<경로> 메모리=<저장한 개수>개
 ```
-
-If wiki registration is requested or configured, use the `wiki-bridge.md` setwiki bridge for a `retrospectives` category candidate. The default is review-only; do not write wiki files until explicit approval. Wiki registration failure should not fail the retrospective when the local file was saved successfully.

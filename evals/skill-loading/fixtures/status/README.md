@@ -36,7 +36,7 @@ predeclared truth, never a place to save observations or model responses.
 `expectedReads` is the fixture-specific minimum. The runtime loader still owns
 all command-required documents and activated domain gates, including the
 baseline monolithic equivalent. Never require new command-document paths from
-the baseline. Wiki availability is explicitly unavailable, not successful.
+the baseline.
 
 ## Oracle seams (no model runner here)
 

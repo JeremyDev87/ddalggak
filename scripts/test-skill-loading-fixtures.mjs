@@ -141,8 +141,8 @@ export async function testFixtures({ evidenceDir, browserModule } = {}) {
   assert.equal(/, (so|then) /u.test(rendered.inline), false, "한국어 inline에 영어 접속사가 없습니다");
   evidence.publicBody = { ...rendered, validation: checkPublic(rendered, inputs) };
   rejects("public body: absent fixture authority", () => renderFixturePublic(inputs, false), /eligible publication decision/);
-  for (const leak of ["Wiki Context Manifest", "/Users/synthetic/private", "Authorization: Basic synthetic"]) {
-    rejects("public body: private content", () => checkPublic({ ...rendered, inline: `${rendered.inline} ${leak}` }, inputs), /prohibited public/);
+  for (const leak of ["Internal context manifest", "/Users/synthetic/private", "Authorization: Basic synthetic"]) {
+    rejects("공개 본문의 비공개 정보 노출을 거부한다", () => checkPublic({ ...rendered, inline: `${rendered.inline} ${leak}` }, inputs), /prohibited public/);
   }
   rejects("public body: invented valid-looking finding", () => checkPublic({ ...rendered, inline: "A different operation fails. Restore it and validate the result." }, inputs), /admitted candidate/);
   for (const summary of ["CHANGES_REQUESTED", "APPROVE", "## ddalggak review — CHANGES_REQUESTED"]) {

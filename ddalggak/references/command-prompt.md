@@ -14,7 +14,6 @@ The public-body activation covers public-ready summaries/findings, including pre
 Paths below and in the locale notes are relative to the installed skill root.
 
 Required references:
-- `references/wiki-context-preflight.md`
 - `references/prompt-optimizer.md`
 - `references/prompt-skill-optimization-staging.md`
 Conditional references (activation -> asset):
@@ -37,7 +36,6 @@ Conditional templates (activation -> asset):
   "write_side_effects": "Brief/review/fix artifacts only after explicit confirmation; no canonical source edits.",
   "stop_condition": "Stop with READY_FOR_BRIEF, NEEDS_CLARIFICATION, BLOCKED_UNSAFE, or DISCOVERY_ONLY.",
   "required_references": [
-    "wiki-context-preflight.md",
     "prompt-optimizer.md",
     "prompt-skill-optimization-staging.md"
   ],

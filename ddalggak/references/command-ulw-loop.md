@@ -14,7 +14,6 @@ The public-body activation covers public-ready summaries/findings, including pre
 Paths below and in the locale notes are relative to the installed skill root.
 
 Required references:
-- `references/wiki-context-preflight.md`
 - `references/ulw-loop.md`
 - `references/ulw-tier-triage.md`
 Conditional references (activation -> asset):
@@ -39,7 +38,6 @@ Conditional templates (activation -> asset):
   "runtime_entrypoint": "core/ulw-loop/runtime.mjs",
   "runtime_subcommands": "create-goals,status,complete-goals,checkpoint,steer,add-goal,criteria,record-evidence,record-review-blockers,hook",
   "required_references": [
-    "wiki-context-preflight.md",
     "ulw-loop.md",
     "ulw-tier-triage.md"
   ],

@@ -36,8 +36,6 @@ subcommand_token_budgets:
     forge: 11000
     spark: 11000
     check: 9500
-    getwiki: 11500
-    setwiki: 13500
     ulw-loop: 17000
     ulw-plan: 17000
     ulw-research: 14500
@@ -58,8 +56,6 @@ subcommand_token_budgets:
     forge: 12000
     spark: 12000
     check: 10000
-    getwiki: 12000
-    setwiki: 14000
     ulw-loop: 18500
     ulw-plan: 17000
     ulw-research: 15500
@@ -89,9 +85,6 @@ reference_budget_exemptions:
   - reference: vercel-agent-skills-gates.md
     max_tokens: 2300
     reason: conditional gate reachable only via quality-lens-router; not in any base required_references
-  - reference: knowledge-freshness-contract.md
-    max_tokens: 800
-    reason: freshness contract loaded on demand via wiki-growth-triage knowledge audit pointer; not in any base required_references
   - reference: pr-status-evidence-bundle.md
     max_tokens: 1400
     reason: claude-runtime pr-status evidence bundle loaded on demand outside base required_references
@@ -134,8 +127,6 @@ subcommand_token_ceilings:
     forge: 16500
     spark: 16500
     check: 13000
-    getwiki: 16500
-    setwiki: 19500
     ulw-loop: 21000
     ulw-plan: 19500
     ulw-research: 16500
@@ -156,8 +147,6 @@ subcommand_token_ceilings:
     forge: 18000
     spark: 18000
     check: 14500
-    getwiki: 17500
-    setwiki: 20500
     ulw-loop: 22500
     ulw-plan: 21000
     ulw-research: 18000

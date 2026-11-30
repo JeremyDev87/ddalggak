@@ -49,9 +49,8 @@ Keep these as short pointers in `SKILL.md`, then load the named references when 
 
 - knowledge extraction must only promote durable reusable lessons.
 - Analytics privacy defaults to deny: raw search terms, prompt titles, prompt bodies, full query strings, arbitrary text, email/name/profile identifiers, and personal identifiers require an explicit allowlist before collection.
-- Knowledge extraction is durable only when it belongs in reusable categories such as harness-engineering/*, principles/*, frontend/*, or llm-wiki/*.
+- Knowledge extraction is durable only when it belongs in reusable categories such as harness-engineering/*, principles/*, or frontend/*.
 - PR numbers, commit SHAs, single-session completion logs, and incident records are not durable reusable knowledge unless generalized into a reusable principle, reference, script, template, or eval.
-- Wiki-derived guardrails use `references/wiki-growth-triage.md` and are classified as immediate guardrail, reference/template only, verifier/script candidate, GitHub issue candidate, or defer/reject before entering canonical workflow text.
 
 ## Component and frontend-adjacent invariants
 

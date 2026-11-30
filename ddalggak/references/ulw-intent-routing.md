@@ -8,7 +8,7 @@ This reference absorbs lazycodex v4.16.0 `ulw-plan` intent routing into ddalggak
 
 ## Route exactly one intent
 
-After repo/wiki/evidence grounding, record one route and the reason.
+After repo/source/evidence grounding, record one route and the reason.
 
 | Route | Meaning | ddalggak behavior |
 | --- | --- | --- |
@@ -34,7 +34,7 @@ A detailed component must not erase its less-described siblings. Every todo in t
 
 Ask a question only if it survives both filters:
 
-1. **Evidence-answerable filter** — if repo/docs/wiki/web/live checks can answer it, explore instead of asking.
+1. **Evidence-answerable filter** — if repo/docs/web/live checks can answer it, explore instead of asking.
 2. **Intent + default filter** — if the user intent and a defensible repo/industry default resolve it, adopt the default and record rationale/reversibility.
 
 Owner-decision exceptions still require user choice: irreversible/destructive operations, safety/security/privacy-critical policy, public/external side effects, cost-bearing actions, or product/UX tradeoffs with no defensible default.
@@ -43,13 +43,13 @@ Owner-decision exceptions still require user choice: irreversible/destructive op
 
 `ulw-plan` writes or presents the plan only after the approval gate is satisfied:
 
-1. `grounding` — gather repo/wiki/source evidence and list unknowns.
+1. `grounding` — gather repo/docs/source evidence and list unknowns.
 2. `brief_presented` — present findings, adopted defaults, surviving owner-decisions, and intended approach once.
 3. `awaiting-approval` — stop until the user explicitly approves, answers the fork, or changes scope.
 4. `approved` — write/present the plan; if `review_required`, run critic consensus before finalizing.
 5. `scope_changed` — update grounding/brief once, then return to `awaiting-approval`.
 
-For ddalggak, the user's original request to plan authorizes plan drafting after the brief/approval path, but not source edits, GitHub writes, deploys, merges, releases, or wiki writes.
+For ddalggak, the user's original request to plan authorizes plan drafting after the brief/approval path, but not source edits, GitHub writes, deploys, merges, releases, or external writes.
 
 ## Critic / review integration
 
