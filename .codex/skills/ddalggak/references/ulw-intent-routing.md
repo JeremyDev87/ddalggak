@@ -46,14 +46,14 @@ Owner-decision exceptions still require user choice: irreversible/destructive op
 1. `grounding` — gather repo/docs/source evidence and list unknowns.
 2. `brief_presented` — present findings, adopted defaults, surviving owner-decisions, and intended approach once.
 3. `awaiting-approval` — stop until the user explicitly approves, answers the fork, or changes scope.
-4. `approved` — write/present the plan; if `review_required`, run critic consensus before finalizing.
+4. `approved` — write/present the plan and apply the Critic / review integration section before finalizing.
 5. `scope_changed` — update grounding/brief once, then return to `awaiting-approval`.
 
 For ddalggak, the user's original request to plan authorizes plan drafting after the brief/approval path, but not source edits, GitHub writes, deploys, merges, releases, or external writes.
 
 ## Critic / review integration
 
-When `review_required` or risk is HEAVY, apply `ralplan-critic-consensus.md` / independent critic review to the plan. The reviewer should look for contradictions, scope creep, missing acceptance criteria, missing QA channels, stale self-report-only evidence, and owner-decision leakage.
+Before finalizing every agent-authored plan, apply `references/ralplan-critic-consensus.md` regardless of `review_required` or risk. See `references/ulw-plan.md` for the native CLI's optional receipt gate. The reviewer should look for contradictions, scope creep, missing acceptance criteria, missing QA channels, stale self-report-only evidence, and owner-decision leakage.
 
 ## deep-interview-readiness-gate mapping
 
@@ -73,5 +73,5 @@ Any route may produce `BLOCKED` when an external/system/source gap prevents safe
 | --- | --- |
 | `.omo/drafts/*` | Conductor/work note or plan artifact when created; not required as a runtime dependency. |
 | `.omo/plans/*` and `scaffold-plan.mjs` | Manual ddalggak plan output with the same sections; no scaffold script import. |
-| Metis/Momus review | `ralplan-critic-consensus.md`, `delegate_task` reviewer, or explicit self-critic when delegation is unavailable. |
+| Metis/Momus review | `references/ralplan-critic-consensus.md` via an independent reviewer in the active runtime. |
 | `$start-work` | ddalggak `start` subcommand only after separate source-edit approval. |
