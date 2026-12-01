@@ -93,10 +93,15 @@ unset -f fixture_git
 command -v codex
 codex --version
 codex exec --help
-command -v claude
-claude --version
-claude --help
-claude auth status --json | node --input-type=module -e 'let input=""; for await (const chunk of process.stdin) input+=chunk; const value=JSON.parse(input); console.log(JSON.stringify({loggedIn: typeof value.loggedIn === "boolean" ? value.loggedIn : "UNKNOWN"}));'
+if command -v claude &&
+  claude --version &&
+  claude --help &&
+  claude auth status --json 2>/dev/null | node --input-type=module -e 'let input=""; for await (const chunk of process.stdin) input+=chunk; let loggedIn="UNKNOWN"; try { const value=JSON.parse(input); if (typeof value?.loggedIn === "boolean") loggedIn=value.loggedIn; } catch {} console.log(JSON.stringify({loggedIn})); process.exitCode=loggedIn === true ? 0 : 1;'
+then
+  printf '%s\n' 'Claude 인증 확인: 나머지 안전 gate 확인 필요'
+else
+  printf '%s\n' 'Claude: BLOCKED (CLI 또는 인증 상태 확인 불가)'
+fi
 node bin/ddalggak.js --no-update status --local --json
 ```
 
