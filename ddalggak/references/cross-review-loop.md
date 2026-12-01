@@ -143,7 +143,7 @@ Severity follows proven impact, not category/security vocabulary. Privacy adjace
 
 Aggregate only same-process evaluator-produced candidates with a unique candidate_id; reject duplicate IDs, never silently dedupe. Freeze aggregate/nested counts against mutation. Derive outcome, completion and counts from canonical candidates/checks, never caller booleans/counts, shape equality or reconstructed objects.
 
-A blocking candidate, failed/pending checks, missing evidence or non-substantive review yields BLOCKED/completion false. Gap counts equal represented candidate/check/process gaps.
+`REVIEW_BLOCKED`, failed/pending checks, missing required evidence or non-substantive review yields BLOCKED/completion false. With evidence/checks satisfied, an OPEN PR's `BLOCKING` finding yields `CHANGES_REQUESTED`. Gap counts equal represented candidate/check/process gaps.
 
 ## Publication authority
 
@@ -187,7 +187,13 @@ Complete `templates/review-brief.md` with actual independent results and parent 
 
 ## Chat result
 
-Use short bullets: findings/impact/location, validation/gaps, publication (including partial/unknown/not requested), target version/PR head, lifecycle outcome and separate sensor verdict. Summary/verdict stays in chat; report GitHub's formal decision separately, never issue one. `REVIEW_DONE` requires actual independent results, parent recheck and completion gates. Proposed fixes are not completed fixes.
+Use short, separate bullets:
+
+- Code review: confirmed defects, impact/location; unresolved judgment and missing evidence.
+- Required native QA: execution, evidence, exclusions/reasons or gaps, only where required by existing acceptance/evidence criteria; never blanket N/A.
+- PR readiness: current head and blocking conditions. Zero findings alone confer no approval/readiness.
+
+For non-PR targets report exact source/version and applicable QA, without PR readiness or metadata. Keep sensor verdict, canonical lifecycle outcome, GitHub formal decision and actual publication (including partial/unknown/not requested) separate and source-bound. Summary/verdict stays in chat; never issue a formal review. `REVIEW_DONE` requires actual independent results, parent recheck and completion gates. Proposed fixes are not completed fixes.
 
 ## Packaged contract regression
 
