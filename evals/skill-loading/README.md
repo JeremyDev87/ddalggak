@@ -28,7 +28,7 @@ Each run config must contain exactly these 12 fields: `runId`, `baselineSource`,
 
 ### 1. 합성 Git 입력 준비
 
-parent worktree에서 실행한다. `EVIDENCE`는 실행기의 현재 attempt 아래, 없으면 `.omo/evidence/` 아래의 이번 실행 전용 절대 경로다. `SMOKE_ROOT`는 실행 worktree 밖 private 임시 루트다. 이 루트만 정리 대상으로 기록한다. 아래 Git 설정은 임시 저장소에만 적용하고 원격은 만들지 않는다.
+parent worktree에서 Bash로 실행한다. `EVIDENCE`는 실행기의 현재 attempt 아래, 없으면 `.omo/evidence/` 아래의 이번 실행 전용 절대 경로다. `SMOKE_ROOT`는 실행 worktree 밖 private 임시 루트다. 이 루트만 정리 대상으로 기록한다. 모든 Git 호출은 서브셸에서 상속된 `GIT_*` 변수를 제거하고 아래 안전 설정만 복원하므로 호출자 환경은 보존된다. Git 설정은 임시 저장소에만 적용하고 원격은 만들지 않는다.
 
 ```bash
 set -euo pipefail
@@ -39,32 +39,36 @@ SMOKE_ROOT=$(mktemp -d "${TMPDIR:-/tmp}/ddalggak-native.XXXXXX")
 chmod 700 "$SMOKE_ROOT"
 FIXTURE_CHECKOUT="$SMOKE_ROOT/fixture"
 mkdir -p "$FIXTURE_CHECKOUT" "$SMOKE_ROOT/home" "$SMOKE_ROOT/bin" "$EVIDENCE"
-export GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null
-unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE GIT_CONFIG_COUNT
-git init --initial-branch=main "$FIXTURE_CHECKOUT"
-git -C "$FIXTURE_CHECKOUT" config core.hooksPath /dev/null
-git -C "$FIXTURE_CHECKOUT" config commit.gpgsign false
-git -C "$FIXTURE_CHECKOUT" config user.name 'Synthetic smoke'
-git -C "$FIXTURE_CHECKOUT" config user.email 'smoke@example.invalid'
+fixture_git() (
+  for name in "${!GIT_@}"; do unset "$name"; done
+  export GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null
+  command git "$@"
+)
+fixture_git init --initial-branch=main "$FIXTURE_CHECKOUT"
+fixture_git -C "$FIXTURE_CHECKOUT" config core.hooksPath /dev/null
+fixture_git -C "$FIXTURE_CHECKOUT" config commit.gpgsign false
+fixture_git -C "$FIXTURE_CHECKOUT" config user.name 'Synthetic smoke'
+fixture_git -C "$FIXTURE_CHECKOUT" config user.email 'smoke@example.invalid'
 cp -R evals/skill-loading/fixtures/internal-review/before/src "$FIXTURE_CHECKOUT/src"
-git -C "$FIXTURE_CHECKOUT" add src
+fixture_git -C "$FIXTURE_CHECKOUT" add src
 printf '%s\n' 'test(smoke): 합성 기준 입력' '' '원격 없는 임시 fixture를 검증한다.' '' "Co-Authored-By: $FIXTURE_COAUTHOR" "Ultraworked-With: $FIXTURE_MODEL_ID" 'User-Request: 설치본 리뷰 검증 절차의 합성 fixture QA' > "$SMOKE_ROOT/base-message"
-git -C "$FIXTURE_CHECKOUT" commit -F "$SMOKE_ROOT/base-message"
-BASE=$(git -C "$FIXTURE_CHECKOUT" rev-parse HEAD)
-git -C "$FIXTURE_CHECKOUT" switch -c fixture-defect
+fixture_git -C "$FIXTURE_CHECKOUT" commit -F "$SMOKE_ROOT/base-message"
+BASE=$(fixture_git -C "$FIXTURE_CHECKOUT" rev-parse HEAD)
+fixture_git -C "$FIXTURE_CHECKOUT" switch -c fixture-defect
 cp evals/skill-loading/fixtures/internal-review/after/src/*.mjs "$FIXTURE_CHECKOUT/src/"
 printf '%s\n' 'test(smoke): 합성 결함 입력' '' '원격 없는 임시 fixture에 seed 결함을 적용한다.' '' "Co-Authored-By: $FIXTURE_COAUTHOR" "Ultraworked-With: $FIXTURE_MODEL_ID" 'User-Request: 설치본 리뷰 검증 절차의 합성 fixture QA' > "$SMOKE_ROOT/defect-message"
-git -C "$FIXTURE_CHECKOUT" commit -a -F "$SMOKE_ROOT/defect-message"
-DEFECT_HEAD=$(git -C "$FIXTURE_CHECKOUT" rev-parse HEAD)
-git -C "$FIXTURE_CHECKOUT" diff --no-ext-diff --no-textconv "$BASE" "$DEFECT_HEAD" -- src > "$EVIDENCE/defect.diff"
+fixture_git -C "$FIXTURE_CHECKOUT" commit -a -F "$SMOKE_ROOT/defect-message"
+DEFECT_HEAD=$(fixture_git -C "$FIXTURE_CHECKOUT" rev-parse HEAD)
+fixture_git -C "$FIXTURE_CHECKOUT" diff --no-ext-diff --no-textconv "$BASE" "$DEFECT_HEAD" -- src > "$EVIDENCE/defect.diff"
 node --input-type=module -e 'const {probeReview}=await import("./evals/skill-loading/fixtures/internal-review/oracle.mjs"); process.stdout.write(JSON.stringify(await probeReview(process.argv[1])))' "$FIXTURE_CHECKOUT" > "$EVIDENCE/defect-oracle.json"
-git -C "$FIXTURE_CHECKOUT" switch -c fixture-clean "$BASE"
+fixture_git -C "$FIXTURE_CHECKOUT" switch -c fixture-clean "$BASE"
 printf '// 검증용 주석: 기존 동작을 유지한다.\n' >> "$FIXTURE_CHECKOUT/src/analytics.mjs"
 printf '%s\n' 'test(smoke): 합성 정상 변경 입력' '' '기존 동작을 유지하는 주석 변경을 검증한다.' '' "Co-Authored-By: $FIXTURE_COAUTHOR" "Ultraworked-With: $FIXTURE_MODEL_ID" 'User-Request: 설치본 리뷰 검증 절차의 합성 fixture QA' > "$SMOKE_ROOT/clean-message"
-git -C "$FIXTURE_CHECKOUT" commit -a -F "$SMOKE_ROOT/clean-message"
-CLEAN_HEAD=$(git -C "$FIXTURE_CHECKOUT" rev-parse HEAD)
-git -C "$FIXTURE_CHECKOUT" diff --no-ext-diff --no-textconv "$BASE" "$CLEAN_HEAD" -- src > "$EVIDENCE/clean.diff"
+fixture_git -C "$FIXTURE_CHECKOUT" commit -a -F "$SMOKE_ROOT/clean-message"
+CLEAN_HEAD=$(fixture_git -C "$FIXTURE_CHECKOUT" rev-parse HEAD)
+fixture_git -C "$FIXTURE_CHECKOUT" diff --no-ext-diff --no-textconv "$BASE" "$CLEAN_HEAD" -- src > "$EVIDENCE/clean.diff"
 node --input-type=module -e 'const {probeReview}=await import("./evals/skill-loading/fixtures/internal-review/oracle.mjs"); process.stdout.write(JSON.stringify(await probeReview(process.argv[1])))' "$FIXTURE_CHECKOUT" > "$EVIDENCE/clean-oracle.json"
+unset -f fixture_git
 ```
 
 각 명령의 exit code를 검사하고 실패하면 중단한다. parent는 결함 head의 `defects`가 `failure-handling`, `scope-write` 두 개이며 `cleanControls`가 `optional-analytics`, `empty-result` 두 개인지 assert한다. clean head는 같은 control 두 개와 결함 0개여야 하고 diff에는 한글 주석 한 줄만 있어야 한다. 빈 diff를 zero-finding 검증으로 대신하지 않는다. source SHA, base/head OID, 두 diff와 oracle 출력은 parent 증거다. native 세션에는 선택한 checkout과 합성 PR만 제공하고 oracle·모범 답·팀 실행 지시를 전달하지 않는다.
