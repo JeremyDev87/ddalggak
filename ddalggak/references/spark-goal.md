@@ -14,6 +14,8 @@ Do not use when: acceptance criteria are still vague; use `forge` first.
 4. Add stop conditions: merge, release, publish, deployment, destructive actions, secrets, and external writes remain outside the goal unless explicitly authorized.
 5. If the work is sequential, produce one active goal at a time and list later goals as parked follow-ups.
 
+Choose the trusted user-specified target, then the confirmed current runtime, and otherwise provide a runtime-neutral copyable goal and checklist that preserve already-defined verification without runtime-specific syntax or goal activation. For each request independently, make only its stated or agreed verification conditions and expected values mandatory; do not borrow conditions from other requests or infer additional conditions from a quantity.
+
 ### Codex
 
 Use one copyable Goal body with actual outcomes as its completion conditions; do not add a second output-only `/goal` block. Put these execution instructions in that body:
