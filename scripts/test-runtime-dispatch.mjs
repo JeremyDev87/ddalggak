@@ -168,53 +168,32 @@ export const cases = [
     },
   },
 {
-    name: "ulw subcommands --print emit ddalggak-native slash commands",
+    name: "제거된 ULW 명령은 help와 --print 모두 알 수 없는 명령으로 거부한다",
     run() {
       for (const subcommand of ["ulw-loop", "ulw-plan", "ulw-research"]) {
-        const result = runCli([subcommand, "--print", "demo"]);
-        assertExit(result, 0);
-        assertStdout(result, `/ddalggak ${subcommand} demo\n`);
+        for (const flag of ["help", "--print"]) {
+          const result = runCli([subcommand, flag]);
+          assertExit(result, 2);
+          assertStdout(result, "");
+          strictAssert.equal(result.stderr, `Unknown command: ${subcommand}\n`);
+        }
       }
     },
   },
   {
-    name: "ULW phase continuity contract exposes durable state anchors",
+    name: "공통 conductor 상태 템플릿은 단계 진행 기록을 유지한다",
     run() {
-      const plan = readFileSync(
-        path.join(rootDir, "ddalggak", "references", "ulw-plan.md"),
-        "utf8",
-      );
-      const loop = readFileSync(
-        path.join(rootDir, "ddalggak", "references", "ulw-loop.md"),
-        "utf8",
-      );
       const conductor = readFileSync(
         path.join(rootDir, "ddalggak", "templates", "conductor-state.md"),
         "utf8",
       );
-      for (const marker of [
-        "## Phase Execution Ledger",
-        "lanes[].artifacts.plan",
-        "phase_ledger.phases[]",
-        "sha256:<64 lowercase hex>",
-      ]) {
-        assertIncludes(plan, marker, `ulw-plan marker ${marker}`);
-      }
-      for (const marker of [
-        "## Durable Phase Continuity Contract",
-        "ddalggak state init",
-        "optimistic revision checking",
-        "Discord/workcell",
-      ]) {
-        assertIncludes(loop, marker, `ulw-loop marker ${marker}`);
-      }
       for (const marker of [
         '"phase_ledger": {',
         '"current_phase_id": "phase-1"',
         '"next_phase_id": "phase-2"',
         "do not infer progress from chat history",
       ]) {
-        assertIncludes(conductor, marker, `conductor template marker ${marker}`);
+        assertIncludes(conductor, marker, `conductor 템플릿 표식 ${marker}`);
       }
     },
   },
@@ -410,24 +389,6 @@ export const cases = [
           heading: "## Local Diff Check",
           fullProcedure: "references/local-diff-check.md",
           assets: [],
-          maxLines: 12,
-        },
-        "ulw-loop": {
-          heading: "## ULW Loop",
-          fullProcedure: "references/ulw-loop.md",
-          assets: ["source_edit_allowed: true", "github_write_allowed: false", "ULW_LOOP_DONE"],
-          maxLines: 12,
-        },
-        "ulw-plan": {
-          heading: "## ULW Plan",
-          fullProcedure: "references/ulw-plan.md",
-          assets: ["source_edit_allowed: false", "ULW_PLAN_DONE"],
-          maxLines: 12,
-        },
-        "ulw-research": {
-          heading: "## ULW Research",
-          fullProcedure: "references/ulw-research.md",
-          assets: ["source_edit_allowed: false", "ULW_RESEARCH_DONE"],
           maxLines: 12,
         },
         "gjc-plan": {

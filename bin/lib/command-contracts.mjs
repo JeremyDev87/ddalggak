@@ -122,9 +122,6 @@ Options:
 Examples:
   ddalggak setup
   ddalggak plan --print "Split issue 22 into reviewable PR units"
-  ddalggak ulw-loop --print "Implement the bounded goal"
-  ddalggak ulw-plan --print "Plan this remediation"
-  ddalggak ulw-research --print "Research the current options"
   ddalggak gjc-plan --print "Delegate a planning pass"
   ddalggak gjc-execute --print "Delegate approved execution"
   ddalggak gjc-team --print "Delegate parallel team work"

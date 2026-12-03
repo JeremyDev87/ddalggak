@@ -97,24 +97,6 @@ Full procedure: `references/spark-goal.md`; copyable runtime goal sentence, vali
 
 Run a read-only local diff review. Capture base freshness, status, diff stat, ignored/local-only/generated paths, and findings. Use references/local-diff-check.md for details.
 
-# ulw-loop
-
-## `ulw-loop` - ULW Loop
-
-Full procedure: `references/ulw-loop.md`; `source_edit_allowed: true`; `github_write_allowed: false`; `ULW_LOOP_DONE`.
-
-# ulw-plan
-
-## `ulw-plan` - ULW Plan
-
-Full procedure: `references/ulw-plan.md`; `source_edit_allowed: false`; `ULW_PLAN_DONE`.
-
-# ulw-research
-
-## `ulw-research` - ULW Research
-
-Full procedure: `references/ulw-research.md`; `source_edit_allowed: false`; `ULW_RESEARCH_DONE`.
-
 # gjc-plan
 
 ## `gjc-plan` / `gjc-execute` / `gjc-team` - Gajae-Code Delegation

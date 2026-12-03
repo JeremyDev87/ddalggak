@@ -1,6 +1,6 @@
 # RALPLAN Critic Consensus
 Use when: plan/review must choose a plan, PR topology, or approval/changes-requested verdict.
-Required by: plan, ulw-plan, gjc-plan, review
+Required by: plan, gjc-plan, review
 Side effects: none
 Do not use when: the command only reports status/check output without making a readiness or review verdict.
 
@@ -27,7 +27,7 @@ Required output block:
 
 Fail-closed rules:
 
-- Missing/unavailable critic, absent result, stale/mismatched version, or missing parent reconciliation is an evidence gap: do not emit `PLAN_DONE`, `ULW_PLAN_DONE`, `GJC_PLAN_DONE`, or claim independent review completion.
+- Missing/unavailable critic, absent result, stale/mismatched version, or missing parent reconciliation is an evidence gap: do not emit `PLAN_DONE`, `GJC_PLAN_DONE`, or claim independent review completion.
 - A Critical/High unresolved critic finding blocks those plan completion signals, `ISSUE_PR_READY`, and `approve`.
 - Unresolved dissent without live evidence becomes an evidence gap, not a caveat-level approval.
 - Prefer `NARROW` over broad abstractions when the simpler deletion/subtraction path satisfies the issue.

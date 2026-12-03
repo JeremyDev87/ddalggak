@@ -135,24 +135,6 @@ Read-only local diff review. No GitHub comments and no source edits. Report Crit
 
 ---
 
-# ulw-loop
-
-## ULW Loop
-
-Full procedure: `references/ulw-loop.md`; `source_edit_allowed: true`; `github_write_allowed: false`; `ULW_LOOP_DONE`.
-
-# ulw-plan
-
-## ULW Plan
-
-Full procedure: `references/ulw-plan.md`; `source_edit_allowed: false`; `ULW_PLAN_DONE`.
-
-# ulw-research
-
-## ULW Research
-
-Full procedure: `references/ulw-research.md`; `source_edit_allowed: false`; `ULW_RESEARCH_DONE`.
-
 # gjc-plan
 
 ## Gajae-Code Delegation

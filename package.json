@@ -40,7 +40,6 @@
     "test:skill-loading-runtime:portable": "node scripts/test-skill-loading-runtime.mjs --mode portable",
     "test:command-package-projections": "node scripts/test-command-package-projections.mjs",
     "test:conditional-command-assets": "node scripts/test-conditional-command-assets.mjs",
-    "test:ulw-runtime-parity": "node scripts/test-ulw-runtime-parity.mjs",
     "eval:review-quality": "node scripts/eval-review-quality.mjs",
     "test:review-quality-eval": "node scripts/test-review-quality-eval.mjs",
     "test:skill-loading-quality-report": "node scripts/test-skill-loading-quality-report.mjs",

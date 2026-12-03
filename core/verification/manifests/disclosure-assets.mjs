@@ -40,15 +40,6 @@ export const requiredDisclosureAssetsBySubcommand = {
   check: {
     templates: [],
   },
-  "ulw-loop": {
-    templates: [],
-  },
-  "ulw-plan": {
-    templates: [],
-  },
-  "ulw-research": {
-    templates: [],
-  },
   "gjc-plan": {
     templates: [],
   },
