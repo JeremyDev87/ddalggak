@@ -4,7 +4,7 @@ Required by: all ddalggak commands.
 Side effects: none.
 Do not use when: the task is outside ddalggak workflow execution and does not need ddalggak shared rules.
 
-> Shared Claude Code/Hermes details. Router/invariants stay in SKILL.md.
+> Claude Code details. Router/invariants stay in SKILL.md.
 
 ## 공통 규칙
 

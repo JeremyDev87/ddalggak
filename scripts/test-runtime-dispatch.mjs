@@ -243,6 +243,38 @@ export const cases = [
     },
   },
 {
+    name: "폐기된 profile 명령은 거부하고 기존 Claude 설정 바이트를 보존한다",
+    run() {
+      const claudeHome = makeTempHome();
+      const claudeMd = path.join(claudeHome, "CLAUDE.md");
+      const settings = path.join(claudeHome, "settings.json");
+      const beforeClaudeMd = Buffer.from("# 기존 Claude 설정\r\n\r\n이 내용을 보존한다.\r\n");
+      const beforeSettings = Buffer.from('{ "기존설정": true }\n');
+      try {
+        writeFileSync(claudeMd, beforeClaudeMd);
+        writeFileSync(settings, beforeSettings);
+        for (const args of [
+          ["profile", "hermes", "--dry-run"],
+          ["profile", "hermes", "--print-claude-md-patch"],
+          ["profile", "--help"],
+        ]) {
+          const result = runCli(args, {
+            env: { CLAUDE_HOME: claudeHome, DDALGGAK_NO_UPDATE: "1" },
+          });
+          assertExit(result, 2);
+          assertStdout(result, "");
+          strictAssert.equal(result.stderr, "Unknown command: profile\n");
+          strictAssert.deepEqual(readFileSync(claudeMd), beforeClaudeMd, "CLAUDE.md 바이트를 보존한다");
+          strictAssert.deepEqual(readFileSync(settings), beforeSettings, "settings.json 바이트를 보존한다");
+          strictAssert.deepEqual(readdirSync(claudeHome).sort(), ["CLAUDE.md", "settings.json"], "새 파일을 만들지 않는다");
+        }
+      } finally {
+        rmSync(claudeHome, { recursive: true, force: true });
+      }
+      strictAssert(!existsSync(claudeHome), "격리 Claude 홈을 정리한다");
+    },
+  },
+{
     name: "dispatch --print quotes ambiguous args safely",
     run() {
       const result = runCli([

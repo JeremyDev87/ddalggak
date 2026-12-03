@@ -158,14 +158,6 @@ const COMMAND_ROUTES = [
       "ddalggak status --local: implementation not installed yet.\n(./bin/lib/status.mjs is missing - this CLI is in active development.)",
   },
   {
-    name: "profile",
-    module: "./profile.mjs",
-    matches: (first) => first === "profile",
-    argsTransform: (_first, rest) => [rest],
-    missingHint: () =>
-      "ddalggak profile: implementation not installed yet.\n(./bin/lib/profile.mjs is missing - this CLI is in active development.)",
-  },
-  {
     name: "slash-dispatch",
     module: "./dispatch.mjs",
     matches: (first) => SUBCOMMANDS.includes(first),

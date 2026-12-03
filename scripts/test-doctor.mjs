@@ -238,7 +238,7 @@ export const cases = [
     },
   },
 {
-    name: "doctor reports unparseable parity_ledger line",
+    name: "doctor가 해석할 수 없는 parity_ledger 줄을 보고한다",
     run() {
       const fixtureRoot = writeDoctorFixture();
       const projectionsPath = path.join(
@@ -258,13 +258,13 @@ export const cases = [
       assertExit(result, 1);
       assertIncludes(
         result.stdout,
-        "core/projections.yaml line 13: unparseable parity_ledger line: - SKILL.md",
+        "core/projections.yaml line 10: unparseable parity_ledger line: - SKILL.md",
         "stdout",
       );
     },
   },
 {
-    name: "doctor reports inline projections section structure",
+    name: "doctor가 인라인 projection 섹션 구조를 보고한다",
     run() {
       const fixtureRoot = writeDoctorFixture();
       const projectionsPath = path.join(
@@ -284,7 +284,7 @@ export const cases = [
       assertExit(result, 1);
       assertIncludes(
         result.stdout,
-        "core/projections.yaml line 12: unsupported inline structure for key: parity_ledger",
+        "core/projections.yaml line 9: unsupported inline structure for key: parity_ledger",
         "stdout",
       );
     },
