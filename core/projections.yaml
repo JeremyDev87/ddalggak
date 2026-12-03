@@ -11,14 +11,6 @@ projection_roots:
     runtime: claude
     generated: false
     verifier_required: true
-  hermes:
-    root: ddalggak
-    runtime: hermes
-    generated: false
-    verifier_required: true
-    # Hermes consumes the same physical source root as Claude. Promotion to
-    # verified support remains gated on the latest-Hermes native install E2E.
-    verified: false
 # Per-file parity class ledger across the two physical projection roots.
 # Classes:
 # - must-match: byte-identical in both roots.

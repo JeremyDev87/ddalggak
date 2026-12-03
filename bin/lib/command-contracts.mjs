@@ -108,7 +108,6 @@ Subcommands:
   state                Initialize or transition durable session state
 ${commandLines}
   status --local       Inspect local source/Codex/installed skill parity
-  profile hermes       Propose a Hermes-style Claude global profile patch (dry-run only)
 
 Claude Code legacy:
   Non-setup subcommands dispatch to claude CLI as /ddalggak <subcommand>.
@@ -126,7 +125,6 @@ Examples:
   ddalggak gjc-execute --print "Delegate approved execution"
   ddalggak gjc-team --print "Delegate parallel team work"
   ddalggak spark --print "Draft the next runtime goal"
-  ddalggak profile hermes --dry-run
   ddalggak status
 
 More info: https://github.com/JeremyDev87/ddalggak

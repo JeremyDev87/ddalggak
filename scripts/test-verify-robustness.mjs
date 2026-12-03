@@ -356,99 +356,71 @@ for (const [fixtureName, expectedMessage] of [
   );
 }
 
-{
+for (const scenario of [
+  { name: "Hermes consumer만 복원", consumer: true, descriptor: false },
+  { name: "주석 있는 Hermes consumer 복원", consumer: true, descriptor: false, comment: " # restored runtime" },
+  { name: "Hermes descriptor만 복원", consumer: false, descriptor: true },
+  { name: "Hermes consumer와 descriptor를 함께 복원", consumer: true, descriptor: true },
+]) {
   const tempDir = copyRepo();
-  const runtimePath = path.join(tempDir, "core", "runtimes", "hermes.yaml");
-  const runtime = readFileSync(runtimePath, "utf8");
-  const drifted = runtime.replace(
-    "projection_roots:\n  - ddalggak",
-    "projection_roots:\n  - .codex/skills/ddalggak",
-  );
-  assert(drifted !== runtime, "fixture setup: expected Hermes to declare the shared ddalggak root");
-  writeFileSync(runtimePath, drifted, "utf8");
+  if (scenario.consumer) {
+    const projectionsPath = path.join(tempDir, "core", "projections.yaml");
+    const projections = readFileSync(projectionsPath, "utf8");
+    writeFileSync(projectionsPath, projections.replace(
+      "projection_roots:\n",
+      `projection_roots:\n  hermes:${scenario.comment ?? ""}\n    root: ddalggak\n    runtime: hermes\n`,
+    ), "utf8");
+  }
+  if (scenario.descriptor) {
+    const claudePath = path.join(tempDir, "core", "runtimes", "claude.yaml");
+    const hermesPath = path.join(tempDir, "core", "runtimes", "hermes.yaml");
+    writeFileSync(hermesPath, readFileSync(claudePath, "utf8").replace("runtime: claude", "runtime: hermes"), "utf8");
+  }
 
   const result = runProjectionVerifier(tempDir);
   const output = `${result.stdout}\n${result.stderr}`;
-  assert(result.status === 1, `Hermes root drift must fail, got exit ${result.status}\n${output}`);
-  assert(
-    output.includes(
-      "core/runtimes/hermes.yaml projection_roots[0] (.codex/skills/ddalggak) must match the hermes root declared in core/projections.yaml (ddalggak)",
-    ),
-    `expected Hermes shared-root drift diagnostic\n${output}`,
-  );
+  assert(result.status === 1, `${scenario.name} 시 실패해야 함, 실제 종료 ${result.status}\n${output}`);
+  if (scenario.consumer) {
+    assert(output.includes("must declare exactly the claude and codex runtime consumers"), `${scenario.name}: 지원하지 않는 consumer 진단 누락\n${output}`);
+  }
+  if (scenario.descriptor) {
+    assert(output.includes("must contain exactly claude.yaml and codex.yaml runtime descriptors"), `${scenario.name}: 지원하지 않는 descriptor 진단 누락\n${output}`);
+  }
 }
 
-{
+for (const comment of ["", " # 중복 매핑"]) {
   const tempDir = copyRepo();
   const projectionsPath = path.join(tempDir, "core", "projections.yaml");
   const projections = readFileSync(projectionsPath, "utf8");
-  const drifted = projections.replace(
-    "  hermes:\n    root: ddalggak\n    runtime: hermes",
-    "  hermes:\n    root: .codex/skills/ddalggak\n    runtime: hermes",
-  );
-  assert(drifted !== projections, "fixture setup: expected Hermes projection consumer declaration");
-  writeFileSync(projectionsPath, drifted, "utf8");
-
-  const result = runProjectionVerifier(tempDir);
-  const output = `${result.stdout}\n${result.stderr}`;
-  assert(result.status === 1, `Hermes projection consumer drift must fail, got exit ${result.status}\n${output}`);
-  assert(
-    output.includes("core/projections.yaml must declare Hermes as a shared consumer of ddalggak"),
-    `expected Hermes projection consumer diagnostic\n${output}`,
-  );
-}
-
-{
-  const tempDir = copyRepo();
-  const projectionsPath = path.join(tempDir, "core", "projections.yaml");
-  const projections = readFileSync(projectionsPath, "utf8");
-  const promoted = projections.replace("    verified: false", "    verified: true");
-  assert(promoted !== projections, "fixture setup: expected Hermes verified flag");
-  writeFileSync(projectionsPath, promoted, "utf8");
-
-  const result = runProjectionVerifier(tempDir);
-  const output = `${result.stdout}\n${result.stderr}`;
-  assert(result.status === 1, `Hermes promotion without native evidence must fail, got exit ${result.status}\n${output}`);
-  assert(
-    output.includes("repository-local evidence cannot authorize hermes.verified promotion"),
-    `expected attestation-required promotion diagnostic\n${output}`,
-  );
-}
-
-{
-  const tempDir = copyRepo();
-  const projectionsPath = path.join(tempDir, "core", "projections.yaml");
-  const projections = readFileSync(projectionsPath, "utf8");
-  const duplicated = projections.replace(
-    "    verified: false",
-    "    verified: false\n    verified: true",
-  );
-  assert(duplicated !== projections, "fixture setup: expected duplicate Hermes verified declaration");
+  const duplicated = `${projections}\nprojection_roots:${comment}\n  claude:\n    root: ddalggak\n    runtime: claude\n`;
   writeFileSync(projectionsPath, duplicated, "utf8");
 
   const result = runProjectionVerifier(tempDir);
   const output = `${result.stdout}\n${result.stderr}`;
-  assert(result.status === 1, `duplicate Hermes verified declarations must fail, got exit ${result.status}\n${output}`);
-  assert(
-    output.includes("exactly one hermes.verified boolean"),
-    `expected strict Hermes verified declaration diagnostic\n${output}`,
-  );
-}
-
-{
-  const tempDir = copyRepo();
-  const projectionsPath = path.join(tempDir, "core", "projections.yaml");
-  const projections = readFileSync(projectionsPath, "utf8");
-  const duplicated = `${projections}\nprojection_roots:\n  hermes:\n    root: ddalggak\n    runtime: hermes\n    verified: true\n`;
-  writeFileSync(projectionsPath, duplicated, "utf8");
-
-  const result = runProjectionVerifier(tempDir);
-  const output = `${result.stdout}\n${result.stderr}`;
-  assert(result.status === 1, `duplicate top-level projection_roots must fail, got exit ${result.status}\n${output}`);
+  assert(result.status === 1, `중복 top-level projection_roots${comment}는 실패해야 함, 실제 종료 ${result.status}\n${output}`);
   assert(
     output.includes("exactly one top-level projection_roots mapping"),
-    `expected duplicate top-level projection_roots diagnostic\n${output}`,
+    `중복 top-level projection_roots${comment} 진단 누락\n${output}`,
   );
+}
+
+{
+  const tempDir = copyRepo();
+  const projectionsPath = path.join(tempDir, "core", "projections.yaml");
+  const projections = readFileSync(projectionsPath, "utf8");
+  const commented = projections
+    .replace("projection_roots:\n", "projection_roots: # 지원 런타임\n")
+    .replace("  claude:\n", "  claude: # Claude\n")
+    .replace("  codex:\n", "  codex: # Codex\n")
+    .replace("    root: ddalggak\n", "    root: ddalggak # Claude 루트\n")
+    .replace("    root: .codex/skills/ddalggak\n", "    root: .codex/skills/ddalggak # Codex 루트\n");
+  assert(commented !== projections, "정상 런타임 fixture에 주석을 추가해야 함");
+  writeFileSync(projectionsPath, commented, "utf8");
+
+  const result = runProjectionVerifier(tempDir);
+  const output = `${result.stdout}\n${result.stderr}`;
+  assert(result.status === 0, `정상 Claude/Codex 선언의 주석은 허용해야 함, 실제 종료 ${result.status}\n${output}`);
+  assert(output.includes("2 execution runtimes, 2 physical projection roots"), `정상 런타임과 물리 루트가 각각 2개여야 함\n${output}`);
 }
 
 {

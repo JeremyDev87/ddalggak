@@ -2,7 +2,7 @@
 
 [![license](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 
-ddalggak is a workflow skill for turning GitHub issues into planned, parallel, reviewed, and recoverable implementation work. This repository projects one skill to three execution runtimes across two physical roots: Codex App uses `.codex/skills/ddalggak/`, while Claude Code and Hermes Agent share `ddalggak/`. `npm run verify:projections` enforces the runtime-to-root contract and parity between the two physical roots.
+ddalggak is a workflow skill for turning GitHub issues into planned, parallel, reviewed, and recoverable implementation work. This repository projects one skill to two execution runtimes across two physical roots: Codex App uses `.codex/skills/ddalggak/`, while Claude Code uses `ddalggak/`. `npm run verify:projections` enforces the runtime-to-root contract and parity between the two physical roots.
 
 All ddalggak responses and prose artifacts default to Korean unless the user explicitly requests another language, regardless of input/source language.
 
@@ -20,6 +20,8 @@ This repository ships a package-local [`llms.txt`](./llms.txt) index for humans 
 
 Maintainer rule: instruction projection adapters are not canonical policy. Canonical policy lives in `README.md` and `SKILL.md`. If an adapter file and a canonical source conflict, the canonical source wins and the adapter must be updated to match. `npm run verify:projections` enforces required anchors, forbidden sentinels, and thin-adapter size limits on `AGENTS.md`.
 
+Maintainers refresh the committed response-policy snapshot directly from `JeremyDev87/ipgael` with `npm run update:ipgael`, verify both projections with `npm run verify`, and commit the resulting `SKILL.md` changes. The same snapshot is the offline fallback for packaged installations.
+
 ## Codex App
 
 For Codex App, use the repository-local skill source at `.codex/skills/ddalggak/`.
@@ -34,7 +36,7 @@ Example invocations:
 [$ddalggak] status
 ```
 
-ddalggak supports these subcommands across all three execution runtimes:
+ddalggak supports these subcommands across both execution runtimes:
 
 - `start`: run issue-based implementation lanes.
 - `review`: review an explicit PR, local file, document, or context; Codex/Claude Code PRs use two independent reviewers and reciprocal responses, while other targets/runtimes retain single independent review. Report evidence and verdict in chat and publish only authorized verified inline findings on the requested PR.
@@ -50,24 +52,7 @@ ddalggak supports these subcommands across all three execution runtimes:
 - `spark`: draft a copyable runtime goal sentence with validation guidance.
 - `check`: run a local diff check.
 
-Codex App loads the skill from `.codex/skills/ddalggak/`; Claude Code and Hermes Agent load the shared `ddalggak/` root. Neither physical root outranks the other, and Hermes does not introduce a third payload copy. The per-file parity and runtime-consumer contracts are declared in `core/projections.yaml` and enforced by `npm run verify:projections`.
-
-## Hermes Agent
-
-Hermes Agent uses its native, profile-aware Skills Hub lifecycle rather than `ddalggak setup` or direct writes to `~/.hermes`. Replace `<profile>` with the target profile name and use `-p default` explicitly for the default profile; omitting `-p` can follow a sticky active profile.
-
-```bash
-hermes -p <profile> skills inspect JeremyDev87/ddalggak/ddalggak
-hermes -p <profile> skills install JeremyDev87/ddalggak/ddalggak --yes --force
-hermes -p <profile> skills check ddalggak
-hermes -p <profile> skills update ddalggak
-```
-
-After installation or update, run `/reload-skills` in the current Hermes session. Use `/reset` or start a new session when the routing index or current conversation context must also be rebuilt. Skills and lock state are isolated by Hermes profile; installing into one named profile does not install ddalggak into another.
-
-Hermes receives the committed policy snapshot through its native skill update. Start a session with `hermes -p <profile> --skills ddalggak` to preload the skill before its first reply. Maintainers refresh that snapshot directly from `JeremyDev87/ipgael` with `npm run update:ipgael`, verify both projections with `npm run verify`, and commit the resulting `SKILL.md` changes. The same snapshot is the offline fallback for packaged installations.
-
-`npm run verify:hermes-skill` validates the shared root's required frontmatter, command-asset reachability, and npm package inclusion without depending on extension fields such as `user-invocable` or `argument-hint`. `npm run test:hermes-native-e2e` exercises the fail-closed evidence contract; the online verifier additionally checks immutable/raw and repository/profile lifecycle lanes. Repository-local JSON can prove schema and Git binding but cannot attest that the native run occurred, so the runtime ledger remains `verified: false`; promotion requires a separately implemented trusted external attestation verifier.
+Codex App loads the skill from `.codex/skills/ddalggak/`; Claude Code loads the `ddalggak/` root. Neither physical root outranks the other. The per-file parity and runtime-consumer contracts are declared in `core/projections.yaml` and enforced by `npm run verify:projections`.
 
 ## Review as Quality Gate
 
@@ -172,23 +157,9 @@ node bin/ddalggak.js spark --print "Draft the next runtime goal"
 node bin/ddalggak.js start 22
 node bin/ddalggak.js status
 node bin/ddalggak.js status --local --json
-node bin/ddalggak.js profile hermes --dry-run
 ```
 
 When the `claude` CLI is not on `PATH`, or when the current terminal is non-interactive, the CLI prints the slash command to paste into Claude Code instead of spawning Claude Code.
-
-### Hermes-style Claude Profile Proposal
-
-`ddalggak profile hermes` is not Hermes Agent installation or configuration. It proposes a global Claude Code profile change with Hermes-style behavior as a dry-run only. It reads the existing `$CLAUDE_HOME/CLAUDE.md` or `~/.claude/CLAUDE.md` when present, then prints a unified diff proposal. It never writes `CLAUDE.md`, never writes `settings.json`, and intentionally has no `--apply` mode.
-
-```bash
-node bin/ddalggak.js profile hermes --dry-run
-node bin/ddalggak.js profile hermes --print-claude-md-patch
-```
-
-The proposed profile adds Korean honorific/truth-first defaults, GitHub issue body/labels/comments checks, the ddalggak issue → plan → start → ship → review cycle, and a never-merge / never-auto-merge policy.
-
-This Claude profile proposal is independent from the Hermes execution projection and its native Skills Hub installation described above.
 
 ### Setup
 
@@ -225,12 +196,6 @@ Workflow support subcommands:
 - `gjc-execute`: delegate approved execution through Gajae-Code.
 - `gjc-team`: delegate parallel team work through Gajae-Code.
 
-`profile hermes` options:
-
-- `--dry-run`: print a proposed patch without changing files. This is the default.
-- `--print-claude-md-patch`: print only the proposed `CLAUDE.md` unified diff.
-- `--apply`: not supported; apply profile changes manually after review if desired.
-
 `doctor` options:
 
 - `ddalggak doctor` runs read-only repo-source health checks over the skill payload: doc reachability (orphan references/templates unreachable from `SKILL.md` and `core/commands` required entries), dead pointers (`references/*.md` / `templates/*.md` targets that do not exist), completion-signal registry (signals named in the `SKILL.md` naming-rules section without a `core/commands` `completion_signal` or template definition), and projection-root file existence parity (`SKILL.md`, `references/`, `templates/` only).
@@ -254,9 +219,9 @@ Install path priority is `--target <path>`, then `$CLAUDE_HOME`, then `~/.claude
 
 ### GitHub master auto-update
 
-Packaged installations check `https://github.com/JeremyDev87/ddalggak.git` `master` before each CLI invocation. The updater resolves an exact commit SHA, validates a detached Git checkout in a SHA-keyed immutable cache, atomically switches the active SHA pointer, syncs already-installed Claude and Codex `ddalggak` skill payloads, and re-executes the original command once from that immutable SHA path with its argv, working directory, environment, and exit status preserved. Source/development checkouts containing `.git` skip this bootstrap so branch-local work is never replaced. Hermes installations are intentionally excluded: `hermes skills check/update` owns their profile lock, update, and rollback semantics.
+Packaged installations check `https://github.com/JeremyDev87/ddalggak.git` `master` before each CLI invocation. The updater resolves an exact commit SHA, validates a detached Git checkout in a SHA-keyed immutable cache, atomically switches the active SHA pointer, syncs already-installed Claude and Codex `ddalggak` skill payloads, and re-executes the original command once from that immutable SHA path with its argv, working directory, environment, and exit status preserved. Source/development checkouts containing `.git` skip this bootstrap so branch-local work is never replaced.
 
-Existing installations need one bootstrap update containing this updater. After that, CLI, `core/`, Claude skill, and Codex skill changes on GitHub `master` are used without rerunning `setup`. An absent runtime skill is not created implicitly; run `setup` for the first Claude installation, install the Codex skill through its normal runtime path, or use Hermes Skills Hub for a Hermes profile.
+Existing installations need one bootstrap update containing this updater. After that, CLI, `core/`, Claude skill, and Codex skill changes on GitHub `master` are used without rerunning `setup`. An absent runtime skill is not created implicitly; run `setup` for the first Claude installation or install the Codex skill through its normal runtime path.
 
 After loading the cached CLI, the updater checks `JeremyDev87/ipgael` `main` and reads `policy.md` at its exact commit when it changes, even when the ddalggak commit stays the same. It validates the policy, stages a separate skill payload and refreshes the installed Codex and Claude skill copies before dispatch. A failed lookup or invalid response retains the last validated policy, with the committed snapshot available for a fresh installation. Start a new session or reload the skill to pick up the refreshed copy.
 

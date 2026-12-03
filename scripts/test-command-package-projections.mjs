@@ -6,7 +6,6 @@ import { createHash } from "node:crypto";
 import { loadCommandContracts } from "../bin/lib/command-contracts.mjs";
 import { commandContractReference, commandReferenceNames, commandTemplateNames } from "../core/conditional-assets.mjs";
 import * as packageRenderer from "./project-runtime-assets/render-package-manifest.mjs";
-import { buildExpectedBundle, referencedSupportFiles } from "./verify-hermes-native-e2e.mjs";
 import { withTempRepo } from "./test-lib/repo-fixture.mjs";
 import { runNodeScript } from "./test-lib/process.mjs";
 
@@ -46,26 +45,23 @@ withTempRepo({ rootDir, prefix: "ddalggak-command-package-", run(repo) {
     for (const file of commandReferenceNames(command)) assert(inventory.includes(`references/${file}`));
     for (const file of commandTemplateNames(command)) assert(inventory.includes(`templates/${file}`));
   }
-  const skillPath = path.join(repo, "ddalggak/SKILL.md");
-  writeFileSync(skillPath, `${readFileSync(skillPath, "utf8")}\n${inventory.map((file) => `- [${file}](${file})`).join("\n")}\n`);
-  assert.deepEqual(referencedSupportFiles(readFileSync(skillPath, "utf8")), inventory);
-  const expected = buildExpectedBundle(repo);
-  assert.deepEqual(expected.files, ["SKILL.md", ...inventory].sort());
-  evidence.bundle = expected;
-  run(repo, "scripts/verify-hermes-skill.mjs");
+  const installedFiles = ["SKILL.md", ...inventory].sort();
+  evidence.bundle = { files: installedFiles };
 
   const installed = path.join(repo, "skill-only");
-  for (const file of expected.files) {
+  for (const file of installedFiles) {
     const target = path.join(installed, file);
     mkdirSync(path.dirname(target), { recursive: true });
     cpSync(path.join(repo, "ddalggak", file), target);
   }
-  // Remove the source contracts too: the installed runtime must not read core by accident.
+  // 설치된 스크립트가 원본 계약에 의존할 수 없도록 core도 제거한다.
   const core = path.join(repo, "core");
   const savedCore = path.join(repo, "saved-core");
   cpSync(core, savedCore, { recursive: true });
   rmSync(core, { recursive: true });
+  assert.equal(existsSync(core), false);
   assert.equal(existsSync(path.join(installed, "core")), false);
+  evidence.noCore = { sourceCoreAbsent: true, installedCoreAbsent: true };
   run(installed, "scripts/verify-review-contract.mjs");
   run(installed, "scripts/test-review-policy-layers.mjs");
   for (const file of inventory) assert(existsSync(path.join(installed, file)), file);
@@ -97,10 +93,11 @@ withTempRepo({ rootDir, prefix: "ddalggak-command-package-", run(repo) {
     const target = path.join(repo, "ddalggak", file);
     const contents = readFileSync(target);
     rmSync(target);
-    run(repo, "scripts/verify-hermes-skill.mjs", [], 1, /Hermes support asset missing/);
-    assert.throws(() => buildExpectedBundle(repo), /missing expected bundle file/);
+    run(repo, "scripts/verify-projections.mjs", [], 1, new RegExp(`${file.replaceAll(".", "\\.")}.*missing`));
+    assert.equal(existsSync(target), false, "검증기는 누락 파일을 다시 만들면 안 된다");
     writeFileSync(target, contents);
-    evidence.rejections.push(`missing ${file}`);
+    assert.deepEqual(readFileSync(target), contents, "누락 파일을 원래 내용으로 복원해야 한다");
+    evidence.rejections.push(`필수 파일 누락 거부 및 복원: ${file}`);
   }
   mutate("path traversal inventory", "core/projections.yaml", (text) => text.replace("path: references/status.md", "path: references/../status.md"),
     "scripts/verify-projections.mjs", /unsafe.*path/);
