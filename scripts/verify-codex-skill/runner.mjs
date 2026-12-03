@@ -233,6 +233,37 @@ export function runVerifyCodexSkill() {
     return match[1].replace(/^["']|["']$/g, "");
   }
 
+  function hasValidDescription(frontmatter) {
+    const fields = [...frontmatter.matchAll(/^description[\t ]*:([^\r\n]*)\r?$/gm)];
+    if (fields.length !== 1) return false;
+    if (!/^[\t ]/.test(fields[0][1]) || /[\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x84\x86-\x9f]/.test(fields[0][1])) return false;
+    const value = fields[0][1].trim();
+    if (value.startsWith("'")) {
+      const quoted = value.match(/^'((?:[^']|'')*)'(?:[\t ]+#.*)?$/);
+      return Boolean(quoted?.[1].replaceAll("''", "'").trim());
+    }
+    if (value.startsWith('"')) {
+      const quoted = value.match(/^"((?:[^"\\]|\\(?:[0abtnvfre "/\\N_LP]|x[\da-fA-F]{2}|u[\da-fA-F]{4}|U[\da-fA-F]{8}))*)"(?:[\t ]+#.*)?$/);
+      if (!quoted) return false;
+      const escapes = { 0: "\0", a: "\x07", b: "\b", t: "\t", n: "\n", v: "\v", f: "\f", r: "\r", e: "\x1b", N: "\u0085", _: "\u00a0", L: "\u2028", P: "\u2029" };
+      let validCodePoints = true;
+      const decoded = quoted[1].replace(/\\(x[\da-fA-F]{2}|u[\da-fA-F]{4}|U[\da-fA-F]{8}|.)/g, (_, escape) => {
+        if (!/^[xuU]/.test(escape)) return escapes[escape] ?? escape;
+        const codePoint = Number.parseInt(escape.slice(1), 16);
+        if (codePoint > 0x10ffff || (codePoint >= 0xd800 && codePoint <= 0xdfff)) {
+          validCodePoints = false;
+          return "";
+        }
+        return String.fromCodePoint(codePoint);
+      });
+      return validCodePoints && decoded.trim().length > 0;
+    }
+    const plain = value.replace(/(?:^|[\t ]+)#.*$/, "").trim();
+    if (!plain || /^[!&*|>\[\]{},%@`]/.test(plain) || /^[?:-](?:[\t ]|$)/.test(plain) || /:(?:[\t ]|$)/.test(plain)) return false;
+    if (/^(?:true|false|null|~|[+-]?\.inf|\.nan)$/i.test(plain)) return false;
+    return !/^[+-]?(?:0x[\da-f][\da-f_]*|0o[0-7][0-7_]*|0b[01][01_]*|(?:\d[\d_]*(?:\.[\d_]*)?|\.\d[\d_]*)(?:e[+-]?\d+)?)$/i.test(plain);
+  }
+
   function extractCliHelpSubcommands(text) {
     const commands = [];
     let inSubcommands = false;
@@ -889,6 +920,9 @@ export function runVerifyCodexSkill() {
       fail(`${label} must start with YAML frontmatter.`);
     } else if (getFrontmatterValue(frontmatter, "name") !== "ddalggak") {
       fail(`${label} frontmatter must include name: ddalggak.`);
+    }
+    if (frontmatter && !hasValidDescription(frontmatter)) {
+      fail(`${label} frontmatter description은 비어 있지 않은 한 줄 문자열이어야 합니다.`);
     }
 
     const missingHotPathAnchors = missingAnchors(skillText, hotPathAnchors);
