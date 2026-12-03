@@ -164,9 +164,6 @@ Examples:
 ```bash
 node bin/ddalggak.js prompt "Improve retry handling"
 node bin/ddalggak.js plan --print "Split issue 22 into reviewable PR units"
-node bin/ddalggak.js ulw-loop --print "Implement the bounded goal"
-node bin/ddalggak.js ulw-plan --print "Plan this remediation"
-node bin/ddalggak.js ulw-research --print "Research the current options"
 node bin/ddalggak.js gjc-plan --print "Delegate a planning pass"
 node bin/ddalggak.js gjc-execute --print "Delegate approved execution"
 node bin/ddalggak.js gjc-team --print "Delegate parallel team work"
@@ -201,7 +198,7 @@ This Claude profile proposal is independent from the Hermes execution projection
 node bin/ddalggak.js setup
 ```
 
-It installs `/ddalggak` for the ddalggak workflow. Use `/ddalggak ulw-loop`, `/ddalggak ulw-plan`, or `/ddalggak ulw-research` for ULW-style work.
+It installs `/ddalggak` for the ddalggak workflow.
 
 Use `CLAUDE_HOME` or `--target` to choose a different Claude Code home:
 
@@ -224,9 +221,6 @@ Workflow support subcommands:
 - `tune`: produce an intent/scope brief for a future runtime goal.
 - `forge`: turn a tuned brief into command/observation plus expected-result acceptance criteria.
 - `spark`: produce the copyable runtime goal sentence and validation checklist.
-- `ulw-loop`: implement a bounded goal with evidence and local validation; no GitHub writes.
-- `ulw-plan`: produce a decision-complete implementation plan without source edits.
-- `ulw-research`: produce cited research without source edits.
 - `gjc-plan`: delegate a planning pass through Gajae-Code.
 - `gjc-execute`: delegate approved execution through Gajae-Code.
 - `gjc-team`: delegate parallel team work through Gajae-Code.

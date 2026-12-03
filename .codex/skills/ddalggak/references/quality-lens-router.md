@@ -1,6 +1,6 @@
 # Quality Lens Router
-Use when: `plan`, `ulw-plan`, `gjc-plan`, `start`, or `review` routes quality gates for code, documents, or explicit context.
-Required by: `plan`, `ulw-plan`, `gjc-plan`, `start`, `review`; gate-family routing.
+Use when: `plan`, `gjc-plan`, `start`, or `review` routes quality gates for code, documents, or explicit context.
+Required by: `plan`, `gjc-plan`, `start`, `review`; gate-family routing.
 Side effects: none
 Do not use when: pure `status`, `clean`, `ship`, `check`, or issue metadata work has no quality-gate decision.
 
@@ -59,7 +59,7 @@ Do not mechanically require purity, classes, module splits, or DRY extraction. I
 
 ## Domain Gate Integration Rule
 
-`plan`, `ulw-plan`, `gjc-plan`, `start`, and `review` must use the router output to decide which domain gates are included:
+`plan`, `gjc-plan`, `start`, and `review` must use the router output to decide which domain gates are included:
 
 - Include only applicable gate families and the required reference files for those families.
 - Keep applicable gates scoped to the changed surface; use lightweight gates when only one subfamily applies.
@@ -129,7 +129,7 @@ This priority is exact. For example, generic upstream React, design, Vercel, or 
 
 ## Required Behavior by Subcommand
 
-- `plan`, `ulw-plan`, `gjc-plan`: include the router output before implementation units so work can be split without hidden gates; list applicable gates, skipped gates, required references, repo/product conventions, and any lightweight gate limits.
+- `plan`, `gjc-plan`: include the router output before implementation units so work can be split without hidden gates; list applicable gates, skipped gates, required references, repo/product conventions, and any lightweight gate limits.
 - `start`: include applicable and skipped gates in every worker brief, plus the reason each gate applies or is omitted, the required references each worker must read, and any backend-only skip reason.
 - `review`: include the router output in the review packet so reviewers do not apply UI, deploy, or mobile gates to unrelated backend-only diffs. Reviewers should treat a domain gate as a lens and inspect only the applicable bullets.
 

@@ -36,9 +36,6 @@ subcommand_token_budgets:
     forge: 11000
     spark: 11000
     check: 9500
-    ulw-loop: 17000
-    ulw-plan: 17000
-    ulw-research: 14500
     gjc-plan: 14500
     gjc-execute: 14000
     gjc-team: 14000
@@ -56,9 +53,6 @@ subcommand_token_budgets:
     forge: 12000
     spark: 12000
     check: 10000
-    ulw-loop: 18500
-    ulw-plan: 17000
-    ulw-research: 15500
     gjc-plan: 14500
     gjc-execute: 15000
     gjc-team: 15000
@@ -127,9 +121,6 @@ subcommand_token_ceilings:
     forge: 16500
     spark: 16500
     check: 13000
-    ulw-loop: 21000
-    ulw-plan: 19500
-    ulw-research: 16500
     gjc-plan: 19500
     gjc-execute: 21000
     gjc-team: 21000
@@ -147,9 +138,6 @@ subcommand_token_ceilings:
     forge: 18000
     spark: 18000
     check: 14500
-    ulw-loop: 22500
-    ulw-plan: 21000
-    ulw-research: 18000
     gjc-plan: 21000
     gjc-execute: 22500
     gjc-team: 22500

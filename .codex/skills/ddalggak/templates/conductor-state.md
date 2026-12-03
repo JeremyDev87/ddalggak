@@ -23,7 +23,7 @@ updated_at (x-ddalggak.staleAfterHours).
 
 ## Phase
 
-For new ULW loops, `phase_ledger.phases[]` is canonical. The top-level
+For workflows with a phase ledger, `phase_ledger.phases[]` is canonical. The top-level
 `phase` and the ledger's `current_phase_id` are projections and must match the
 single `in_progress` or resumable `blocked` phase. `revision` and
 `last_transition` are maintained by `ddalggak state` for optimistic

@@ -1,6 +1,6 @@
 ---
 name: ddalggak
-description: "Use for `/ddalggak` repo workflow subcommands, ULW, and GJC. Before replying, silently load the full SKILL.md."
+description: "Use for `/ddalggak` repo workflow subcommands and GJC. Before replying, silently load the full SKILL.md."
 argument-hint: "[subcommand] — no arg = start from GitHub issue"
 user-invocable: true
 ---
@@ -67,9 +67,6 @@ user-invocable: true
 | `forge` | `references/command-forge.md` |
 | `spark` | `references/command-spark.md` |
 | `check` | `references/command-check.md` |
-| `ulw-loop` | `references/command-ulw-loop.md` |
-| `ulw-plan` | `references/command-ulw-plan.md` |
-| `ulw-research` | `references/command-ulw-research.md` |
 | `gjc-plan` | `references/command-gjc-plan.md` |
 | `gjc-execute` | `references/command-gjc-execute.md` |
 | `gjc-team` | `references/command-gjc-team.md` |
@@ -185,9 +182,6 @@ Installation inventory only, NOT an unconditional reading list. These determinis
 - `references/command-start.md`
 - `references/command-status.md`
 - `references/command-tune.md`
-- `references/command-ulw-loop.md`
-- `references/command-ulw-plan.md`
-- `references/command-ulw-research.md`
 - `references/common-rules.md`
 - `references/context-compact.md`
 - `references/core-invariants.md`
@@ -225,12 +219,6 @@ Installation inventory only, NOT an unconditional reading list. These determinis
 - `references/start-workflow.md`
 - `references/status.md`
 - `references/tune-goal.md`
-- `references/ulw-epistemic-instrumentation.md`
-- `references/ulw-intent-routing.md`
-- `references/ulw-loop.md`
-- `references/ulw-plan.md`
-- `references/ulw-research.md`
-- `references/ulw-tier-triage.md`
 - `references/vercel-agent-skills-gates.md`
 - `references/verification-checklist.md`
 - `references/wake-resume.md`
