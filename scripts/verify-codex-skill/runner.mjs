@@ -6,7 +6,7 @@ import os from "node:os";
 import path from "node:path";
 
 import { runCliReadmeDriftChecks } from "./cli-readme-drift.mjs";
-import { runFrontmatterChecks } from "./frontmatter.mjs";
+import { hasValidDescription, runFrontmatterChecks } from "./frontmatter.mjs";
 import { runHotPathBudgetChecks } from "./hot-path-budget.mjs";
 import { runReferenceAdmissionChecks } from "./reference-admission.mjs";
 import { commandDocumentFindings, runSemanticAnchorChecks } from "./semantic-anchors.mjs";
@@ -889,6 +889,9 @@ export function runVerifyCodexSkill() {
       fail(`${label} must start with YAML frontmatter.`);
     } else if (getFrontmatterValue(frontmatter, "name") !== "ddalggak") {
       fail(`${label} frontmatter must include name: ddalggak.`);
+    }
+    if (frontmatter && !hasValidDescription(frontmatter)) {
+      fail(`${label} frontmatter description은 비어 있지 않은 한 줄 문자열이어야 합니다.`);
     }
 
     const missingHotPathAnchors = missingAnchors(skillText, hotPathAnchors);
