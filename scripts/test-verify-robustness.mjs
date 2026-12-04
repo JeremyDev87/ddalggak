@@ -5,7 +5,8 @@ import path from "node:path";
 import { escapeRegExp } from "./lib/escape-regexp.mjs";
 import { parseSimpleYaml, SIMPLE_YAML_SUPPORTED_FORMS } from "./lib/parse-simple-yaml.mjs";
 import { runNodeScript } from "./test-lib/process.mjs";
-import { copyRepoWithoutGitAndNodeModules } from "./test-lib/repo-fixture.mjs";
+import { copyRepoWithoutGitAndNodeModules, withTempRepo } from "./test-lib/repo-fixture.mjs";
+import { hasValidDescription } from "./verify-codex-skill/frontmatter.mjs";
 
 const rootDir = process.cwd();
 const fixtureDir = path.join(rootDir, "tests", "fixtures", "verify-robustness");
@@ -51,16 +52,12 @@ function copyRepo() {
 const specialInputs = JSON.parse(readFileSync(path.join(fixtureDir, "special-regexp-inputs.json"), "utf8"));
 
 {
-  const tempDir = copyRepo();
-  const skillPaths = ["ddalggak/SKILL.md", ".codex/skills/ddalggak/SKILL.md"];
-  const originals = skillPaths.map((relativePath) => readFileSync(path.join(tempDir, relativePath), "utf8"));
-  const diagnostic = "frontmatter description은 비어 있지 않은 한 줄 문자열이어야 합니다.";
   const scenarios = [
     { name: "일반 설명 앞 콜론 구분 공백 누락", line: "description:example\n" },
     { name: "인용된 설명 앞 콜론 구분 공백 누락", line: 'description:"example"\n' },
     { name: "인용된 설명 안 원시 NUL 문자", value: '"valid\0text"' },
     { name: "정리 전 설명 앞 원시 제어문자", value: '\v"valid text"' },
-    { name: "인용된 설명 안 원시 C1 제어문자", value: '"valid\u0080text"', root: 1 },
+    { name: "인용된 설명 안 원시 C1 제어문자", value: '"valid\u0080text"' },
     { name: "이스케이프된 제어문자와 탭 구분은 허용", line: 'description:\t"valid\\0text"\n', valid: true },
     { name: "닫히지 않은 시퀀스", value: "[review_fixture_unclosed_sequence" },
     { name: "설명 키 누락", line: "" },
@@ -94,43 +91,76 @@ const specialInputs = JSON.parse(readFileSync(path.join(fixtureDir, "special-reg
     { name: "유니코드 범위를 넘는 이스케이프", value: '"\\U00110000"' },
     { name: "이스케이프된 공백만 있는 설명", value: '"\\t\\u0020"' },
     { name: "중복 설명 키", line: "description: first\ndescription: second\n" },
-    { name: "Codex 설명도 동일한 경로로 검사", value: "", root: 1 },
     { name: "일반 문자열과 값 안 해시", value: "한국어 설명#안내", valid: true },
     { name: "일반 문자열 안 아포스트로피", value: "Owner's workflow", valid: true },
-    { name: "진법별 숫자가 아닌 일반 문자열", value: "0o9", codex: "0b2", valid: true },
+    { name: "진법별 숫자가 아닌 일반 문자열", value: "0o9", valid: true },
     { name: "CRLF 정상 설명", value: "정상 설명 # 주석", crlf: true, valid: true },
-    { name: "작은따옴표 이스케이프와 주석 및 일반 문자열 주석", value: "'Owner''s # 안내' # 주석", codex: "Codex workflow # 주석", valid: true },
-    { name: "큰따옴표 이스케이프와 주석 및 인용된 불리언", value: '"Run \\"review\\" # 안내" # 주석', codex: '"true"', valid: true },
+    { name: "작은따옴표 이스케이프와 인라인 주석", value: "'Owner''s # 안내' # 주석", valid: true },
+    { name: "큰따옴표 이스케이프와 인라인 주석", value: '"Run \\"review\\" # 안내" # 주석', valid: true },
     { name: "큰따옴표 유니코드 이스케이프", value: '"\\x41\\u0042\\U00000043"', valid: true },
+    { name: "이진수가 아닌 일반 문자열", value: "0b2", valid: true },
+    { name: "큰따옴표로 인용된 불리언은 문자열", value: '"true"', valid: true },
+    { name: "일반 설명 다음 줄의 들여쓴 이어쓰기", line: "description: 처음\n  이어지는 설명\n" },
+    { name: "빈 줄 뒤의 들여쓴 이어쓰기", line: "description: 처음\n\n  이어지는 설명\n" },
+    { name: "작은따옴표 설명 뒤의 잘못된 이어쓰기", line: "description: '처음'\n  이어지는 설명\n" },
+    { name: "큰따옴표 설명과 주석 뒤의 잘못된 이어쓰기", line: 'description: "처음"\n# 주석\n  이어지는 설명\n', crlf: true },
+    { name: "빈 줄과 주석 뒤의 다음 최상위 필드 및 하위 값", line: 'description: 처음\n\n  # 주석\n"metadata":\n  description: 다른 필드\n', valid: true },
+    { name: "작은따옴표로 인용한 중복 설명 키", line: "description: 처음\n'description': 두 번째\n" },
+    { name: "큰따옴표로 인용한 중복 설명 키", line: '"description": 처음\ndescription: 두 번째\n' },
+    { name: "이스케이프로 같은 이름이 된 중복 설명 키", line: 'description: 처음\n"\\u0064escr\\x69ption": ""\n' },
+    { name: "작은따옴표로 인용한 단일 설명 키", line: "'description': 처음\n", valid: true },
+    { name: "큰따옴표로 인용한 단일 설명 키", line: '"description": 처음\n', valid: true },
   ];
   for (const scenario of scenarios) {
-    const root = scenario.root ?? 0;
-    const relativePath = skillPaths[root];
-    const skillPath = path.join(tempDir, relativePath);
-    try {
-      let mutated = originals[root].replace(/^description:.*\n/m, scenario.line ?? `description: ${scenario.value}\n`);
-      if (scenario.crlf) {
-        mutated = mutated.replace(/^---\n([\s\S]*?)\n---\n/, (frontmatter) => frontmatter.replaceAll("\n", "\r\n"));
-      }
-      writeFileSync(skillPath, mutated, "utf8");
-      if (scenario.codex) {
-        writeFileSync(path.join(tempDir, skillPaths[1]), originals[1].replace(/^description:.*$/m, `description: ${scenario.codex}`), "utf8");
-      }
-      const result = runCodexSkillVerifier(tempDir);
-      const output = `${result.stdout}\n${result.stderr}`;
-      const expectedExit = scenario.valid ? 0 : 1;
-      assert(result.status === expectedExit, `${scenario.name}: 종료 ${expectedExit}이어야 함, 실제 종료 ${result.status}\n${output}`);
-      if (!scenario.valid) {
-        assert(output.includes(`${relativePath} ${diagnostic}`), `${scenario.name}: 파일 경로와 description 진단 누락\n${output}`);
-        assert(!output.includes("    at "), `${scenario.name}: 원시 스택을 출력하면 안 됨`);
-      }
-      assert(!output.includes("review_fixture_unclosed_sequence"), `${scenario.name}: 잘못된 원문을 출력하면 안 됨`);
-      console.log(`[test:verify-robustness] ${scenario.name}: exit ${result.status}${scenario.valid ? "" : `; ${relativePath} ${diagnostic}`}`);
-    } finally {
-      skillPaths.forEach((relativePath, index) => writeFileSync(path.join(tempDir, relativePath), originals[index], "utf8"));
-    }
+    const description = scenario.line ?? `description: ${scenario.value}\n`;
+    const header = `name: ddalggak\n${description}argument-hint: 요청`;
+    const frontmatter = scenario.crlf ? header.replaceAll("\n", "\r\n") : header;
+    const expected = scenario.valid ?? false;
+    const actual = hasValidDescription(frontmatter);
+    assert(actual === expected, `${scenario.name}: 설명 유효성 기대값 ${expected}, 실제 ${actual}`);
   }
+  console.log(`[test:verify-robustness] 설명 형식 ${scenarios.length}건 통과`);
 }
+
+withTempRepo({ rootDir, prefix: "ddalggak-verify-description-" }, (tempDir) => {
+  const skillPaths = ["ddalggak/SKILL.md", ".codex/skills/ddalggak/SKILL.md"];
+  const originals = skillPaths.map((file) => readFileSync(path.join(tempDir, file), "utf8"));
+  const diagnostic = "frontmatter description은 비어 있지 않은 한 줄 문자열이어야 합니다.";
+  const sentinel = "review_fixture_invalid_description";
+  const scenarios = [
+    {
+      name: "두 스킬의 인용된 설명과 주석 허용",
+      descriptions: ["description: 'Owner''s # 안내' # 주석", 'description: "true" # 주석'],
+    },
+    {
+      name: "Claude 설명의 잘못된 이어쓰기 거부",
+      descriptions: [`description: "정상"\n  # 주석\n  ${sentinel}`],
+      invalidRoot: 0,
+    },
+    {
+      name: "Codex 설명의 이스케이프된 중복 키 거부",
+      descriptions: [null, `description: 정상\n"\\u0064escription": ${sentinel}`],
+      invalidRoot: 1,
+    },
+  ];
+  for (const { name, descriptions, invalidRoot } of scenarios) {
+    skillPaths.forEach((file, index) => {
+      const replacement = descriptions[index];
+      const text = replacement ? originals[index].replace(/^description:.*$/m, () => replacement) : originals[index];
+      writeFileSync(path.join(tempDir, file), text, "utf8");
+    });
+    const result = runCodexSkillVerifier(tempDir);
+    const output = `${result.stdout}\n${result.stderr}`;
+    const expectedExit = invalidRoot === undefined ? 0 : 1;
+    assert(result.status === expectedExit, `${name}: 종료 ${expectedExit}이어야 함, 실제 종료 ${result.status}\n${output}`);
+    skillPaths.forEach((file, index) => {
+      assert(output.includes(`${file} ${diagnostic}`) === (index === invalidRoot), `${name}: ${file} 설명 진단 불일치\n${output}`);
+    });
+    assert(!output.includes("    at "), `${name}: 원시 스택을 출력하면 안 됨`);
+    assert(!output.includes(sentinel), `${name}: 잘못된 원문을 출력하면 안 됨`);
+    console.log(`[test:verify-robustness] ${name}: 종료 ${result.status}`);
+  }
+});
 
 {
   const expectedIds = [
