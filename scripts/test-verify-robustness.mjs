@@ -122,44 +122,49 @@ const specialInputs = JSON.parse(readFileSync(path.join(fixtureDir, "special-reg
   console.log(`[test:verify-robustness] 설명 형식 ${scenarios.length}건 통과`);
 }
 
-withTempRepo({ rootDir, prefix: "ddalggak-verify-description-" }, (tempDir) => {
-  const skillPaths = ["ddalggak/SKILL.md", ".codex/skills/ddalggak/SKILL.md"];
-  const originals = skillPaths.map((file) => readFileSync(path.join(tempDir, file), "utf8"));
-  const diagnostic = "frontmatter description은 비어 있지 않은 한 줄 문자열이어야 합니다.";
-  const sentinel = "review_fixture_invalid_description";
-  const scenarios = [
-    {
-      name: "두 스킬의 인용된 설명과 주석 허용",
-      descriptions: ["description: 'Owner''s # 안내' # 주석", 'description: "true" # 주석'],
-    },
-    {
-      name: "Claude 설명의 잘못된 이어쓰기 거부",
-      descriptions: [`description: "정상"\n  # 주석\n  ${sentinel}`],
-      invalidRoot: 0,
-    },
-    {
-      name: "Codex 설명의 이스케이프된 중복 키 거부",
-      descriptions: [null, `description: 정상\n"\\u0064escription": ${sentinel}`],
-      invalidRoot: 1,
-    },
-  ];
-  for (const { name, descriptions, invalidRoot } of scenarios) {
-    skillPaths.forEach((file, index) => {
-      const replacement = descriptions[index];
-      const text = replacement ? originals[index].replace(/^description:.*$/m, () => replacement) : originals[index];
-      writeFileSync(path.join(tempDir, file), text, "utf8");
-    });
-    const result = runCodexSkillVerifier(tempDir);
-    const output = `${result.stdout}\n${result.stderr}`;
-    const expectedExit = invalidRoot === undefined ? 0 : 1;
-    assert(result.status === expectedExit, `${name}: 종료 ${expectedExit}이어야 함, 실제 종료 ${result.status}\n${output}`);
-    skillPaths.forEach((file, index) => {
-      assert(output.includes(`${file} ${diagnostic}`) === (index === invalidRoot), `${name}: ${file} 설명 진단 불일치\n${output}`);
-    });
-    assert(!output.includes("    at "), `${name}: 원시 스택을 출력하면 안 됨`);
-    assert(!output.includes(sentinel), `${name}: 잘못된 원문을 출력하면 안 됨`);
-    console.log(`[test:verify-robustness] ${name}: 종료 ${result.status}`);
-  }
+withTempRepo({
+  rootDir,
+  prefix: "ddalggak-verify-description-",
+  run(tempDir) {
+    const skillPaths = ["ddalggak/SKILL.md", ".codex/skills/ddalggak/SKILL.md"];
+    const originals = skillPaths.map((file) => readFileSync(path.join(tempDir, file), "utf8"));
+    const diagnostic = "frontmatter description은 비어 있지 않은 한 줄 문자열이어야 합니다.";
+    const sentinel = "review_fixture_invalid_description";
+    const scenarios = [
+      {
+        name: "두 스킬의 인용된 설명과 주석 허용",
+        descriptions: ["description: 'Owner''s # 안내' # 주석", 'description: "true" # 주석'],
+      },
+      {
+        name: "Claude 설명의 잘못된 이어쓰기 거부",
+        descriptions: [`description: "정상"\n  # 주석\n  ${sentinel}`],
+        invalidRoot: 0,
+      },
+      {
+        name: "Codex 설명의 이스케이프된 중복 키 거부",
+        descriptions: [null, `description: 정상\n"\\u0064escription": ${sentinel}`],
+        invalidRoot: 1,
+      },
+    ];
+    for (const { name, descriptions, invalidRoot } of scenarios) {
+      skillPaths.forEach((file, index) => {
+        const replacement = descriptions[index];
+        const text = replacement ? originals[index].replace(/^description:.*$/m, () => replacement) : originals[index];
+        writeFileSync(path.join(tempDir, file), text, "utf8");
+      });
+      const result = runCodexSkillVerifier(tempDir);
+      const output = `${result.stdout}\n${result.stderr}`;
+      const expectedExit = invalidRoot === undefined ? 0 : 1;
+      assert(result.status === expectedExit, `${name}: 종료 ${expectedExit}이어야 함, 실제 종료 ${result.status}\n${output}`);
+      const outputLines = output.split(/\r?\n/);
+      skillPaths.forEach((file, index) => {
+        assert(outputLines.includes(`- ${file} ${diagnostic}`) === (index === invalidRoot), `${name}: ${file} 설명 진단 불일치\n${output}`);
+      });
+      assert(!output.includes("    at "), `${name}: 원시 스택을 출력하면 안 됨`);
+      assert(!output.includes(sentinel), `${name}: 잘못된 원문을 출력하면 안 됨`);
+      console.log(`[test:verify-robustness] ${name}: 종료 ${result.status}`);
+    }
+  },
 });
 
 {
